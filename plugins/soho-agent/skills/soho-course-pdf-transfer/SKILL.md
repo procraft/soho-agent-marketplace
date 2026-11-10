@@ -22,7 +22,7 @@ Missing sources block source inspection. Missing LMS access blocks writes, not o
 - Before any LMS read/write: [shared SOHO GraphQL layer](../soho-graphql/SKILL.md), then [PDF content-specific API rules](references/graphql-soho.md).
 - Before creating or repairing rich text/quizzes: [rich-text compatibility](references/rich-text.md).
 
-Discover the connected SOHO tools and supported capabilities. The Agent document API can create teaching templates and empty draft lessons, but cannot upload PDF files or write content/settings/quizzes; stop a full transfer at unavailable capabilities. Tool names in implementation plans are proposals, not callable tools. Use high-level controlled tools when present; do not bypass an unavailable capability with guessed GraphQL or copied browser credentials.
+Discover live capabilities. Legacy Agent API creates teaching templates and empty draft lessons only. With explicit MASTER consent and live master-graphql.v1, inspect the runtime schema for content/settings/quiz operations and follow the shared GraphQL rules; native fields in references are not automatically callable. These tools provide no binary upload transport. Stop at missing capabilities and report incomplete stages. Plans do not establish tools; do not use copied browser credentials as a workaround.
 
 ## Confirm the SOHO context
 

@@ -6,7 +6,7 @@ Read before LMS access. This is a bounded integration guide, **not** a complete 
 
 For context, domain/ID distinctions, schema discovery, document/variable construction, supported Query/Mutation, OAuth scope and outcome/recovery rules, read the canonical [SOHO GraphQL skill](../../soho-graphql/SKILL.md) and its [Agent API semantics](../../soho-graphql/references/agent-api.md). These facts are maintained once there.
 
-The current Agent API only creates teaching templates and empty draft lessons. The native content/settings/file facts below are scenario-specific references, not callable Agent capabilities. Do not bypass missing Agent writes with Master/browser credentials. These observations were checked against local product sources on2026-10-01; recheck actual supported schema before any separately authorized pilot.
+Legacy Agent API creates teaching templates and empty draft lessons only. Delegated Master can expose native content/settings operations after MASTER consent and live backend readiness; discover the current schema using the [Master reference](../../soho-graphql/references/master-api.md). Native facts below are source evidence, not guaranteed capabilities. Binary upload needs a supported separate transport. Never bypass missing capabilities with browser credentials. Native observations were checked on2026-10-01: recheck runtime schema and input semantics before writing.
 
 ## Learning operations and exact update scope
 

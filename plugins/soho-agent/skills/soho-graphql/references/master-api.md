@@ -1,0 +1,48 @@
+# Delegated native Master GraphQL
+
+Use only with explicit MASTER full read+write consent and live master-graphql.v1/masterTools. The selected school establishes native Master context, not a one-org data perimeter. Source/package availability is not backend readiness. Each call checks current profile/capability; native employee ACL and delegation identity/global/credential boundaries remain authoritative. This is not a separate certified read-only permission engine.
+
+## Connection and permission
+
+Native owner OAuth remains soho.connections.manage. MASTER consent requires BOTH soho.master.read and soho.master.write, even for data Queries: native Queries may create records or start work. Metadata/schema/validation may use a read-downscoped credential from a full grant; this does not authorize read-only Master data execution. LEARNING behavior and grants remain separate and unchanged; no automatic conversion or expansion.
+
+For explicit school selection use soho_connect with current session/revision, action connect/switch, accessProfile MASTER. MASTER always normalizes requiredWriteAccess to true, even when false/omitted. New selectors require master-consent.v1. A matching existing partial grant cannot satisfy Master execution: follow browser controlUrl and refresh status. Connected alone is insufficient; verify school/profile/full scopes/requestedAccessSatisfied. Never loop selection of the same insufficient grant or claim an upgrade from school matching alone.
+
+Authenticated school/actor/grant/context/endpoint wrapper overrides are unavailable. Native GraphQL BUSINESS arguments such as orgId/orgScope and related-school IDs are allowed when the schema and current employee rights permit. Stock network/shared wallets, branches, configured role propagation, catalog/learning/background jobs and shared Human/MasterProfile operations retain native business semantics, including authorized effects in other schools. An orgId mismatch alone is not a reason to refuse them. This does not switch the authenticated chat context: use connect/switch for that. Global account/auth management, transferable login credentials and AgentAccess control-plane operations remain unavailable. Live support identity/deadline/revocation and real domain ACL still apply.
+
+## Discovery and documents
+
+- soho_master_graphql_schema view catalog with first/after: bounded root catalog/policy/pagination.
+- view type with typeName: current type, arguments, input fields/enums and recursive type references.
+- view sdl/introspection: full projection within caps; use catalog/type on size error.
+- soho_master_graphql_validate: contextId, document, variables, operationName, expectedSchemaSha256 and executionChannel query/mutate. It runs no domain resolvers and reserves no ACL.
+- soho_master_graphql_query: exactly one named AST Query. Native side effects may occur. Full delegated scopes required; no automatic replay.
+- soho_master_graphql_mutate: exactly one named AST Mutation with one expanded root. Full delegated scopes required; no automatic replay.
+
+OperationName matches the sole named operation; subscriptions are unavailable. Backend validates/coerces real variables and expanded aliases/fragments/directives with native depth15 and bounded cost. Query can contain several roots within limits; several calls do not form a transaction. Use variables for business data.
+
+All responses carry extensions.masterContractVersion (1.0.0), schemaSha256 and request ID. Hash represents canonical complete projected schema, actual restrictions and limits, consistent across views; it is not a purity proof or ACL/revision lock. Validate/query/mutate require it as expectedSchemaSha256. Mismatch is pre-execution rejection: refresh discovery/validation but never automatically repeat an operation that might already have begun.
+
+Policy says allDataRequiresWriteConsent:true, queryMayHaveSideEffects:true and singleMutationRoot:true. authorityPolicy native-master-context-1 identifies native-context semantics and is part of schema identity when returned. Optional knownSideEffect:true only marks confirmed effects; absence does not prove pure. Optional delegationDenied (global_account, agent_control_plane, global_effect) records a known restriction; absence is not employee permission. corpApiToken and equivalent credential paths are excluded through any tool. There is no per-field requiredExecutionChannel rule: tool follows the AST type.
+
+## Construct useful support operations
+
+Start from the requested outcome, discover a suitable root and inspect actual input/output types. Resolve entity identity before acting. Inspect actual list pagination/cursors; null, permission error and empty list differ. Relay IDs, numeric UIDs and string content-item UIDs are not interchangeable. Keep data selections and verification small; an arbitrary native Query is not guaranteed effect-free.
+
+For content/settings use complete current data and supported input conversion. Output-only/computed/union fields are not automatically inputs. Nullable/omitted values do not imply PATCH semantics; omission can clear/replace state. Preserve unrelated fields/order/settings/assessment variants. Use existing revision/optimistic-lock inputs where present: read-back alone does not prevent concurrent overwrite.
+
+Validation diagnostics retain safe schema identifiers, suggestions, locations and codes without reflecting private variable/exception values. valid:true means structural/coercion/bounds checks passed without domain resolvers, not that subsequent execution must succeed. Respect runtime limits; do not bypass them with unbounded parallel calls. Full consent is not permission to invent unrelated effects beyond the user's request.
+
+## Outcomes and recovery
+
+HTTP200 is insufficient. BOTH Master data channels report extensions.executionOutcome:
+
+- completed: full GraphQL response without errors; no guarantee of general atomicity, exactly-once or completed background/provider work.
+- not_started: confirmed pre-execution rejection; no domain resolver started.
+- unknown: execution may have started; errors/partial/timeout/cancellation/malformed/oversized response cannot prove no changes.
+
+No automatic retry of Query OR Mutation after unknown, auth refresh, schema refresh or transport failure. Request ID is correlation, not an idempotency receipt. Preserve minimal nonsecret intent, target IDs, hash, request ID and necessary document/variables in a user-approved safe checkpoint. Reconcile with the smallest suitable check in the original school, acknowledging that readback itself may have native effects. Ambiguous recovery requires a new explicit decision with possible duplicate/partial-effect consequences. Partial data cannot support replacing writes.
+
+Legacy soho_graphql_mutate keeps its separate schema, stable create keys and mutationOutcome/committed receipts; those guarantees do not transfer to Master executionOutcome/completed.
+
+Binary upload is not provided. A file row/URL or content update alone does not establish uploaded bytes, processing, editor compatibility or a finished course transfer.

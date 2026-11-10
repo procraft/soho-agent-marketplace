@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.8
+
+- Add native Master discovery/validation/Query/Mutation tools under explicit full MASTER read+write consent and live master-graphql.v1. Query may have native effects; both data tools are non-readonly/non-idempotent and unknown executionOutcome never repeats automatically. Integration/deployment remain separate gates.
+- Discover types/policy/fingerprint and preserve native employee ACL. The selected school is Master context, not a single-org data perimeter: stock permitted network/shared business operations remain available. Immutable identity and credential/global-account/control-plane boundaries remain; corpApiToken is excluded. No generic idempotency guarantee is added.
+- Support explicit profile/read-to-write consent upgrades; preserve learning grants, native owner OAuth, profile-neutral metadata and legacy create receipts.
+- Refresh shared GraphQL skills for support/entity/content tasks. Binary upload and live client/editor acceptance are not established by source changes.
+
 ## 0.1.7
 
 - Keep the native URL /mcp for owner-only access. Old school credentials require a one-time OAuth migration; reusable school grants are preserved. No additional principal ingress routes are required.

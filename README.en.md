@@ -57,7 +57,9 @@ Start a new Claude Code session or run `/reload-plugins`. These settings target 
 
 ## Shared GraphQL workflow
 
-Use **soho-graphql** in Codex or `/soho-agent:soho-graphql` in local Claude Code. It discovers the dedicated Agent schema, validates documents and executes bounded Query/Mutation through remote MCP; no local scripts or copied browser tokens are required. New consent requests read+write access; existing read grants remain read-only until native reconnect and explicit consent. The first writes create a teaching template or empty draft lesson only, with a stable idempotency key. On an unknown outcome, stop and preserve the key; never automatically create again. Content/settings/file writes, publication, deletion and full PDF transfer remain unavailable. Requires compatible backend/evolution/consent and service 0.1.2 rollout; live login/write acceptance remains unverified.
+Use **soho-graphql** in Codex or `/soho-agent:soho-graphql` in local Claude Code. With MASTER consent and live `master-graphql.v1`, it discovers current Master types, builds Query/Mutation and performs tasks under native employee rights. School selects the working context; permitted network wallets, branches and shared business operations remain available. Master requires explicit full read+write consent because Queries may have native effects. Unknown outcomes never repeat automatically; reconcile actual state first. `corpApiToken`, portable login credentials and global account/authentication or agent-connection controls are unavailable through this Master API; ordinary business-role operations still follow native employee rights.
+
+Legacy LEARNING and `soho_graphql_*` retain a separate small Agent schema: summary reads and two keyed creates. Old grants never expand automatically. Binary upload and complete PDF transfer are not added. Compatible backend/consent/MCP rollout, package publication and live login/editor acceptance are separate; a local package alone does not establish server readiness.
 
 ## Your SOHO connections
 
