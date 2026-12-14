@@ -2,58 +2,41 @@
 
 [Русский](README.md) · [Қазақша](README.kk.md) · English
 
-## Install in Codex Desktop — no terminal
+## Install and connect with your agent
 
-1. Open **Plugins → Personal → Add → Add a marketplace**.
-2. In **Add plugin marketplace**, enter:
-   - **Source:** `https://github.com/procraft/soho-agent-marketplace.git`
-   - **Git ref:** `master`
-   - **Sparse paths:** leave empty.
-3. Select **Add marketplace**, choose the **SOHO Agent** marketplace and install **soho-agent**.
-4. Complete the offered SOHO sign-in and start a new chat.
+Copy the whole prompt into Codex or Claude. If the agent can manage the client’s settings, it will handle the steps it can. It will guide you through the remaining steps using your screen.
 
-No terminal, ZIP download or manual MCP setup is needed. These fields are confirmed in the current Desktop UI; package installation and live SOHO login remain untested. School connection requirements are below.
+```text
+Help me install SOHO Agent (soho-agent) and connect this chat to SOHO.
+If the connection mode is unclear, ask whether I came from the school
+workspace or Admin. In Admin, I need support mode.
 
-## Install in Claude Desktop — no terminal
+Identify my client, mode, and available tools. If it matters for the
+next step, ask for my version or a screenshot without personal data.
+Use the visible interface or current official OpenAI or Anthropic
+documentation. Reply in the language of my message and name controls
+as they appear on my screen.
 
-### Chat and Cowork
+Check whether soho-agent is installed. Use the official marketplace
+https://github.com/procraft/soho-agent-marketplace. If Codex asks for
+a Git URL, use https://github.com/procraft/soho-agent-marketplace.git.
+If it shows Git ref and Sparse paths fields, use master and leave the
+paths blank. To connect a school in Claude, use a local Claude Code
+session. This package supports PDF analysis in Claude Chat and Cowork,
+and school sign-in is available through local Code.
 
-1. Open **Customize → Plugins** in Claude Desktop. For Cowork, select the **Cowork** tab first. Some versions place the catalog in **Settings → Plugins**.
-2. Choose **Add → Add marketplace → Add from a repository**.
-3. Enter `https://github.com/procraft/soho-agent-marketplace` — **without `.git`**. Select **Sync** if the interface offers it.
-4. Find **soho-agent**, select **Add** or **Install**, then start a new chat or Cowork task. Plugins require a paid Claude plan.
+Complete the steps you can using the client's built-in tools. If only
+I can act, give me one next step with the exact value to paste. Use
+soho-connect to select the intended school. If I'm connecting from Admin
+and need new access, give me the connection link and ask me to select
+an owner or employee in Admin. I'll sign in and approve access on the
+SOHO page. Keep secrets out of the chat.
 
-This route adds PDF analysis skills. **The package's current OAuth settings do not support SOHO connection in Chat/Cowork:** they target local Claude Code. Installing in Desktop alone does not grant school access.
-
-### Code — local session
-
-For SOHO connection, use the **Code** tab in a local session. Account-installed plugins sync when Claude Code 2.1.273 or later starts; sign in with the same Claude account and start a new Code session.
-
-Open **+** beside the prompt → **Plugins → Add plugin**, select **soho-agent** and install for your user account if it is not installed yet. If the marketplace is missing, enter `/plugin marketplace add https://github.com/procraft/soho-agent-marketplace.git` in the Code prompt, then reopen the browser. This is an in-app command; no external terminal is needed.
-
-Run `/mcp` inside the Code session, select the bundled `plugin:soho-agent:soho` server and complete browser sign-in. The package contains settings for this local mode; live login remains untested and requires school Agent Access enablement. This route does not cover a cloud Code session.
-
-<details>
-<summary>CLI installation — if you prefer a terminal</summary>
-
-If you prefer a terminal, register the Git marketplace for Codex:
-
-```sh
-codex plugin marketplace add https://github.com/procraft/soho-agent-marketplace.git
+After sign-in, check the status with soho-connect. Tell me whether
+installation and connection to the intended school are confirmed. In
+support mode, also check the employee and support administrator. If
+something fails, give me the next step. Leave school data untouched.
 ```
-
-Then choose **Plugins → SOHO Agent** in the app, install **soho-agent** and start a new session.
-
-For **Claude Code** with plugin support:
-
-```sh
-claude plugin marketplace add https://github.com/procraft/soho-agent-marketplace.git
-claude plugin install soho-agent@soho-agent
-```
-
-Start a new Claude Code session or run `/reload-plugins`. These settings target Claude Code; ordinary Claude Desktop chat compatibility is not established.
-
-</details>
 
 ## Shared GraphQL workflow
 

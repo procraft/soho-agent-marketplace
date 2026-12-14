@@ -5,9 +5,9 @@
   "packageVersion": "0.1.8",
   "endpoint": "https://api.soholms.com/mcp",
   "source": {
-    "commit": "862996e8301921c28a5fdaa2f3ac801095690e88",
-    "releaseTag": "v0.1.8",
-    "exportSha256": "3e1293d85df09f75575b02194d4c18e2fa0d1e837a56513e005ae5b315916620"
+    "commit": "f6ce1266d8250f21199580d8930172067a8541bd",
+    "releaseTag": null,
+    "exportSha256": "a71d519df826a5237e36bf82974075cbb26290672b174e554594586759c85ad4"
   },
   "files": [
     {
@@ -142,18 +142,18 @@
     },
     {
       "path": "README.en.md",
-      "bytes": 14374,
-      "sha256": "36728902e5eb38b7f24ea6137403a63f975498e074a5cbdf69823108efe6ef3d"
+      "bytes": 13252,
+      "sha256": "c1a10fc7aa6a17fd05187005540496aeb0c97c9a6b8aa6db2dc88f75f64a77ba"
     },
     {
       "path": "README.kk.md",
-      "bytes": 16412,
-      "sha256": "fc26a6ffed6906d29ce4d28645ffe685c05f762401ebdbcf8e87a381d121150b"
+      "bytes": 14979,
+      "sha256": "1f0fad2c14227a91a497a9542dfd95f5489693de873acf4ba65d7a944e0f65b6"
     },
     {
       "path": "README.md",
-      "bytes": 17543,
-      "sha256": "87bbaa553a713f8b5894465a9ed59e77d2f577355f983507bcd69540877f94ed"
+      "bytes": 15924,
+      "sha256": "e3264c5eaf2220a4e3f5fcb1aee7ebb97197b9ee7a71babcb6eee7e784b2d7aa"
     },
     {
       "path": "scripts/verify-marketplace.mjs",
