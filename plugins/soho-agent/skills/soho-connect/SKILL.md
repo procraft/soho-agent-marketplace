@@ -9,7 +9,9 @@ Keep sessionId, revision and current contextId only in this conversation, never 
 
 ## Show or choose school
 
-With no action request, call soho_connect({sessionId}) (or {} first). Show authoritative school name/ID, employee, support administrator when present, and connection expiresAt, or “This conversation is not connected”. Treat unavailable as unavailable. Retain sessionId, revision and contextId (clear contextId when absent). Show browser Connect/Switch/Disconnect links from nonnull actionUrls as optional controls. Showing status never selects a school.
+With no action request, call soho_connect({sessionId}) (or {} first). Show authoritative school name/ID, employee, support administrator when present, and connection `context.expiresAt`, or “This conversation is not connected”. Treat unavailable as unavailable. Retain sessionId, revision and contextId (clear contextId when absent). Show browser Connect/Switch/Disconnect links from nonnull actionUrls as optional controls. Showing status never selects a school.
+
+Whenever you share a browser link from `controlUrl` or `actionUrls`, put its **link expiry** beside it, including for a replacement link or a permission upgrade. Use `controlExpiresAt` from the same `soho_connect` response. Give the full date, time through seconds and time zone in the user’s language, using their known time zone or UTC if unknown. Russian example: «Ссылка действительна до 17 декабря 2026 года, 15:30:00 МСК». Use the actual deadline, never the example, a calculated lifetime, `context.expiresAt`, `intrudeExpiresAt` or a token expiry. If the deadline is missing or invalid, say the link expiry is unavailable.
 
 For an explicit school ID, first obtain current status when no reliable session/revision exists. Then call soho_connect with that sessionId, schoolId, action connect or switch, and expectedRevision equal to the last returned revision when capabilities includes session-direct.v1. For an explicit disconnect, pass action disconnect and the same revision. Never infer the revision or automatically repeat an action after conflict.
 

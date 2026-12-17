@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.9
+
+- Show the expiration date, time and time zone alongside browser links for school connection, switching, permission upgrades and disconnection. The connection itself has a separate deadline.
+
 ## 0.1.8
 
 - Add native Master discovery/validation/Query/Mutation tools under explicit full MASTER read+write consent and live master-graphql.v1. Query may have native effects; both data tools are non-readonly/non-idempotent and unknown executionOutcome never repeats automatically. Integration/deployment remain separate gates.

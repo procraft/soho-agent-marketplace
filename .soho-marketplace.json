@@ -2,12 +2,12 @@
   "schemaVersion": 1,
   "generator": "soho-agent-marketplace",
   "name": "soho-agent",
-  "packageVersion": "0.1.8",
+  "packageVersion": "0.1.9",
   "endpoint": "https://api.soholms.com/mcp",
   "source": {
-    "commit": "f6ce1266d8250f21199580d8930172067a8541bd",
-    "releaseTag": null,
-    "exportSha256": "a71d519df826a5237e36bf82974075cbb26290672b174e554594586759c85ad4"
+    "commit": "ad8a869615c577766cb4f50d3026fa0146075575",
+    "releaseTag": "v0.1.9",
+    "exportSha256": "81b1fca27e30d211df3eae337f893efd5b2da5c8544f2a82d5c13d221da1f050"
   },
   "files": [
     {
@@ -18,7 +18,7 @@
     {
       "path": ".claude-plugin/marketplace.json",
       "bytes": 371,
-      "sha256": "c661ba87f8d5bd14027557be10daab75ad62a72e64f6541dff1dba85141b698f"
+      "sha256": "1cfc00f9f196ec355eadbfa82389929abf0d3f28a55b2c4599a5c495b07109cd"
     },
     {
       "path": ".gitignore",
@@ -38,12 +38,12 @@
     {
       "path": "plugins/soho-agent/.claude-plugin/plugin.json",
       "bytes": 197,
-      "sha256": "36665b0f9fabfb688749a3f51ac3b5544822919a9080913dff558ff98e29f7e2"
+      "sha256": "27d602842b94aa918979e777f37c48341717649122d98a3f1d5ddc56fbef687e"
     },
     {
       "path": "plugins/soho-agent/.codex-plugin/plugin.json",
       "bytes": 216,
-      "sha256": "3205add70d5923d5b76ecce1ec9bb1d0d627d8f3b7a931fcabb588d93f5dfd2e"
+      "sha256": "c073c4bc7b5bbef56a8a7e2c5aae7cbde88f94e9c843cf89e429c7363b138be3"
     },
     {
       "path": "plugins/soho-agent/.mcp.json",
@@ -52,8 +52,8 @@
     },
     {
       "path": "plugins/soho-agent/CHANGELOG.md",
-      "bytes": 6419,
-      "sha256": "087a46a94098ba27a542cd658ce9d79ef7719fa9ae0653d99df36a1b9d503134"
+      "bytes": 6621,
+      "sha256": "dd674419532b694b1c2ac41c71b317eabb8a4d565a29eb483825bca6afc33f32"
     },
     {
       "path": "plugins/soho-agent/mcp-claude.json",
@@ -63,12 +63,12 @@
     {
       "path": "plugins/soho-agent/README.md",
       "bytes": 2141,
-      "sha256": "76dc722296cdf3a8e447a9828f8a9b8136824598040d95bd21522ad5855a8e47"
+      "sha256": "5c93f6fd6e9dedd06f17c27ae0decc565c665f5064360a0ee9d04592c71c9095"
     },
     {
       "path": "plugins/soho-agent/release-metadata.json",
       "bytes": 380,
-      "sha256": "aad97539982e1bb647685a28d9d851c48c29a314752ff57f33743f6bfa7c10b3"
+      "sha256": "db503e233f91497a0ef56e02d4dc2c60eea407dec7257b5616b98ee4f236fba7"
     },
     {
       "path": "plugins/soho-agent/scripts/distribution-lib.mjs",
@@ -87,8 +87,8 @@
     },
     {
       "path": "plugins/soho-agent/skills/soho-connect/SKILL.md",
-      "bytes": 5506,
-      "sha256": "9feeb093290bbbb491a8630e8ec5faf1ec10a14a1cc90fe7f93293785af775fc"
+      "bytes": 6186,
+      "sha256": "85d96461a4b8a6a7f6941ba8a88c0d1fa43f8719b0048a74fe0bd7ab52125348"
     },
     {
       "path": "plugins/soho-agent/skills/soho-connection/references/native-reconnect.md",
