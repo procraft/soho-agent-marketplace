@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.12
+
+- With service 0.1.8, soho-connect shows the plugin OAuth account name, numeric ID and support mode before the school status or browser link. Older backends may provide only the verified ID. When the server flags an earlier ordinary login, the skill guides platform staff through new support consent under the same ID.
+
 ## 0.1.11
 
 - With service 0.1.7 and `session-wait.v1`, show the browser link before one wait of up to two minutes for its decision. Slow approvals are checked on the next ordinary message. No confirmation message is required.

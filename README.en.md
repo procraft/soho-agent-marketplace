@@ -54,22 +54,24 @@ In Codex, select **soho-connection** in the `/`/`$` skill picker; in local Claud
 
 **Disconnect** calls `soho_disconnect` for the current connection only: every chat sharing its grant loses access. Other connections, LMS data and chat history are unchanged. An error means the outcome is unconfirmed, with no automatic retry; inspect [your Master connections](https://master.soholms.com/profile/agent-connections) or Admin → `/settings/agent-connections`. On an older server without the tool, the helper gives UI guidance and explicitly reports that it has not disconnected anything.
 
-**Reconnect** guides the available native SOHO sign-in controls, then checks the school with `soho_context`. It preserves the old grant while starting a new OAuth flow and cannot launch host login automatically. To switch support schools, select Admin Intrude first, then confirm the new school in SOHO. After successful login, start a new Codex Desktop chat; local Claude Code also supports native `/clear`. The skill cannot clear the chat itself; a new chat does not revoke OAuth. The Chat/Cowork limitation above remains. The new tool requires a package update and remote service 0.1.1 rollout; live acceptance remains unverified.
+**Reconnect** guides the available native SOHO sign-in controls, then checks the school with `soho_context`. It preserves the old grant while starting a new OAuth flow and cannot launch host login automatically. After successful login, start a new Codex Desktop chat; local Claude Code also supports native `/clear`. The skill cannot clear the chat itself; a new chat does not revoke OAuth. The Chat/Cowork limitation above remains. The new tool requires a package update and remote service 0.1.1 rollout; live acceptance remains unverified.
 
 
 ## Support employee access
 
-For support, first select the school and employee in the existing **Admin Intrude** interface, then reconnect the installed SOHO Agent in Codex or local Claude Code and confirm the school, employee and administrator on the SOHO consent page. Before connected work, the agent reads `soho_context` and displays these identities. Changing schools requires an explicit choice; a new chat is recommended.
+Sign in directly with your platform staff account. Check the numeric ID and Support mode before confirming consent. No prior Intrude session is needed.
+
+If **soho-connect** flags an earlier ordinary login, ordinary permissions remain available. In Codex, open the plugin’s SOHO connection and select sign in. In local Claude Code use `/mcp` → `plugin:soho-agent:soho` → Authenticate. Authorize the same ID again and check Support mode before confirming. Run **soho-connect** in a new session and obtain a fresh link to select the school and employee. The old link cannot grant support access.
 
 The agent displays the connection expiry separately from the original Intrude deadline. If an older backend does not supply the connection expiry, no exact date is claimed.
 
-Access lasts at most 30 days and never outlives the original Intrude session. Disconnect one or all of your connections in Admin → `/settings/agent-connections` or [Master → Agent connections](https://master.soholms.com/profile/agent-connections). Browser logout alone does not disconnect MCP. This scenario does not add SOHO OAuth for Chat/Cowork; deployment and live login verification remain separate steps.
+School access through Intrude lasts at most 30 days and never outlives the original Intrude session. Disconnect one or all of your connections in Admin → `/settings/agent-connections` or [Master → Agent connections](https://master.soholms.com/profile/agent-connections). Browser logout alone does not disconnect MCP. This scenario does not add SOHO OAuth for Chat/Cowork; deployment and live login verification remain separate steps.
 
 ## Current availability
 
 This project is a work in progress (WIP). Installation adds PDF analysis skills and the MCP configuration for `https://api.soholms.com/mcp`. File upload and full import are unavailable. Available changes depend on the connection profile, consent and employee permissions.
 
-After installation, open the bundled SOHO connection in the installed Codex plugin and choose sign in. In Claude Code, open `/mcp`, select `plugin:soho-agent:soho` and authenticate. The browser opens SOHO: sign in and approve the intended school. Do not add a duplicate manual MCP server to test the plugin.
+After installation, open the bundled SOHO connection in the installed Codex plugin and choose sign in. In Claude Code, open `/mcp`, select `plugin:soho-agent:soho` and authenticate. Verify the ID and mode in your browser and approve the plugin login, then select a school through **soho-connect**. Do not add a duplicate manual MCP server to test the plugin.
 
 The package includes separate pre-registered OAuth client settings for Codex and Claude Code. **Live login remains unverified:** a SOHO operator must deploy the compatible service and enable Agent Access for your school. If connection fails, send the error text without tokens to the operator. Cursor is currently unsupported.
 
@@ -117,7 +119,9 @@ Client documentation: [OpenAI packaging](https://developers.openai.com/plugins/b
 
 Claude Desktop references: [account plugins in Chat/Cowork and repository marketplaces](https://support.claude.com/en/articles/13837440-use-plugins-in-claude), [local Code tab installation](https://code.claude.com/docs/en/discover-plugins), [Desktop/CLI shared configuration](https://code.claude.com/docs/en/desktop), [remote account connectors](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp). Chat/Cowork remote connectors use Anthropic's cloud; the local `localhost:8766/callback` client registration is not their approved OAuth configuration. Supporting that connection requires a separate registration/compatibility decision, not a README change.
 
-## Conversation school connections (package 0.1.7)
+## Conversation school connections
+
+With package 0.1.12 and service 0.1.8, **soho-connect** first shows the plugin account name, numeric ID and mode (support or regular user), even before school selection. Older backends provide only the verified ID. Compare it with the account opening the link.
 
 The native resource is /mcp with soho.connections.manage. Use **soho-connect** (local Claude Code: /soho-agent:soho-connect) to show the current school; showing status never selects one. An explicit school ID reuses uniquely eligible existing authorization without a browser step when backend session-direct.v1 is available. Explicit conversation disconnect also applies directly. Both use the current expectedRevision; a conflict requires status refresh and a new user choice, never automatic replay. New or ambiguous authorization and older backends retain browser controls. With package 0.1.11, service 0.1.7 and session-wait.v1, the assistant shows the link and waits up to two minutes, subject to the client timeout. For slower approvals or unsupported waits it checks status on your next ordinary message. No special reply is needed.
 
