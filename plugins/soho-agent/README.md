@@ -1,4 +1,4 @@
-# SOHO Agent 0.1.12
+# SOHO Agent 0.1.13
 
 Generated client skills and remote MCP configuration. This local artifact does not publish, deploy or install anything.
 

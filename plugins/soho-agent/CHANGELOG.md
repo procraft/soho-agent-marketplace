@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.13
+
+- With service 0.1.9, ordinary school connections and replacement links request reading within the selected employee’s permissions. The user can enable writing in the browser. If the server lacks support, the skill reports the need to update. Connection summaries describe granted permissions in plain language.
+
 ## 0.1.12
 
 - With service 0.1.8, soho-connect shows the plugin OAuth account name, numeric ID and support mode before the school status or browser link. Older backends may provide only the verified ID. When the server flags an earlier ordinary login, the skill guides platform staff through new support consent under the same ID.
