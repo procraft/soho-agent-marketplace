@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.11
+
+- With service 0.1.7 and `session-wait.v1`, show the browser link before one wait of up to two minutes for its decision. Slow approvals are checked on the next ordinary message. No confirmation message is required.
+
 ## 0.1.10
 
 - With service 0.1.6 and live `master-query.v1`, request Master Query access by default for new school connections. Browser consent can add Mutation access. Explicit LEARNING and existing grants retain their scopes.

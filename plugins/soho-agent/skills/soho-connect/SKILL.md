@@ -17,13 +17,22 @@ For an explicit school ID, first obtain current status when no reliable session/
 
 If the result is connected to exactly the requested school ID and satisfies the requested profile and scopes, retain its current contextId/revision and announce the verified school; no browser step is needed. If disconnect returns disconnected, clear contextId and announce conversation disconnect. Another school's connected status is not successful selection. If no eligible unique authorization exists, provide controlUrl for the requested school; browser consent remains necessary. On a backend without session-direct.v1, omit expectedRevision and use the browser controls. Existing read consent never upgrades to write automatically.
 
-After browser completion repeat soho_connect({sessionId}); announce success only from authoritative matching status. Opening a link, denial or expiry proves no binding change. Do not poll in a loop or perform school work while disconnected/unavailable or while the requested school differs. For SESSION_CONFLICT, obtain and show current status once, explain the action was not applied, and wait for a new explicit choice; do not replay it. For a failed/uncertain action, verify status before claiming an outcome.
+## Browser decision
+
+Only wait when the requested action needs browser consent. For a status display with optional controls, stop after showing the status. For a requested action, use its own soho_connect reply and controlUrl. Never pair another actionUrls link with its requestId.
+
+1. First send a visible **intermediate chat message** with the clickable controlUrl and its controlExpiresAt as above. Tell the user to confirm in the browser. No “Done” or «Готово» reply is required.
+2. In the same turn, after the message is visible, call `soho_wait_connection({sessionId, requestId, expectedRevision: revision})` exactly once if the tool and session-wait.v1 are available. Copy all three fields from the same response. Never send a URL, parse an ID yourself, or use an error's requestId. The service waits for up to two minutes, subject to the client timeout. Never poll in a loop.
+3. For approved, retain the returned revision and current contextId only when present. Check connected status, the exact requested school if specified, employee, support identity, profile and actual scopes before announcing success or continuing authorized work. For disconnect require disconnected and clear contextId. Unavailable or mismatched results cannot authorize work. Never replay school operations.
+4. Report denied, expired or stale (the session changed) distinctly. Discard stale context and verify current status before further work. Never replay the action. Pending means the wait ended without a decision. If pending, interrupted, unsupported, missing a matching requestId or unable to show the link before waiting, leave the link available with its expiry and check `soho_connect({sessionId})` once on the next ordinary user message before working. Never require a special reply or claim background monitoring.
+
+Opening a link, denial or expiry proves no binding change. Do not perform school work while disconnected/unavailable or while the requested school differs. For SESSION_CONFLICT, obtain and show current status once, explain the action was not applied, and wait for a new explicit choice; do not replay it. For a failed/uncertain action, verify status before claiming an outcome.
 
 ## Master profile and write consent
 
 With master-query.v1, connect/switch defaults to MASTER Query access. Leave write optional for normal connections. The user can enable Mutation in the browser. Pass requiredWriteAccess:true when the task requires Mutation and accessProfile:LEARNING for the dedicated Agent API. Queries can cause changes even without Mutation access. With only master-consent.v1, the default remains LEARNING and MASTER requires both scopes. Never silently replace a Query-only request with mandatory write. Native OAuth remains soho.connections.manage.
 
-Verify the exact school, context.accessProfile and actual scopes. A connected reply with requestedAccessSatisfied:false can retain the previous binding. Offer its controlUrl for approval and refresh status afterwards. Never claim an upgrade from school ID alone or repeatedly select the same insufficient grant. Existing grants never expand automatically.
+Verify the exact school, context.accessProfile and actual scopes. A connected reply with requestedAccessSatisfied:false can retain the previous binding. Follow Browser decision for its controlUrl. Never claim an upgrade from school ID alone or repeatedly select the same insufficient grant. Existing grants never expand automatically.
 
 ## Connected work and isolation
 

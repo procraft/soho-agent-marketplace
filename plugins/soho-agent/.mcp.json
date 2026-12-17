@@ -3,6 +3,7 @@
     "soho": {
       "type": "http",
       "url": "https://api.soholms.com/mcp",
+      "tool_timeout_sec": 150,
       "scopes": [
         "soho.connections.manage"
       ],
