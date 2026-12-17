@@ -40,7 +40,7 @@ something fails, give me the next step. Leave school data untouched.
 
 ## Shared GraphQL workflow
 
-Use **soho-graphql** in Codex or `/soho-agent:soho-graphql` in local Claude Code. With MASTER consent and live `master-graphql.v1`, it discovers current Master types, builds Query/Mutation and performs tasks under native employee rights. School selects the working context; permitted network wallets, branches and shared business operations remain available. Master requires explicit full read+write consent because Queries may have native effects. Unknown outcomes never repeat automatically; reconcile actual state first. `corpApiToken`, portable login credentials and global account/authentication or agent-connection controls are unavailable through this Master API; ordinary business-role operations still follow native employee rights.
+Use **soho-graphql** in Codex or `/soho-agent:soho-graphql` in local Claude Code. With MASTER consent and live `master-graphql.v1`, it discovers current Master types, builds Query/Mutation and performs tasks under native employee rights. School selects the working context; permitted network wallets, branches and shared business operations remain available. With `master-query.v1`, read access permits Query. Selecting write access adds Mutation. Queries may have side effects even without write access. Older versions require both scopes. Unknown outcomes never repeat automatically; reconcile actual state first. `corpApiToken`, portable login credentials and global account/authentication or agent-connection controls are unavailable through this Master API; ordinary business-role operations still follow native employee rights.
 
 Legacy LEARNING and `soho_graphql_*` retain a separate small Agent schema: summary reads and two keyed creates. Old grants never expand automatically. Binary upload and complete PDF transfer are not added. Compatible backend/consent/MCP rollout, package publication and live login/editor acceptance are separate; a local package alone does not establish server readiness.
 
@@ -67,7 +67,7 @@ Access lasts at most 30 days and never outlives the original Intrude session. Di
 
 ## Current availability
 
-This project is a work in progress (WIP). Installation adds PDF analysis skills and the MCP configuration for `https://api.soholms.com/mcp`. File upload, full import and other LMS changes beyond the two Agent creates are unavailable.
+This project is a work in progress (WIP). Installation adds PDF analysis skills and the MCP configuration for `https://api.soholms.com/mcp`. File upload and full import are unavailable. Available changes depend on the connection profile, consent and employee permissions.
 
 After installation, open the bundled SOHO connection in the installed Codex plugin and choose sign in. In Claude Code, open `/mcp`, select `plugin:soho-agent:soho` and authenticate. The browser opens SOHO: sign in and approve the intended school. Do not add a duplicate manual MCP server to test the plugin.
 

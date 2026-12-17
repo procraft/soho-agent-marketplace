@@ -2,15 +2,15 @@
   "schemaVersion": 1,
   "package": {
     "name": "soho-agent",
-    "version": "0.1.9",
+    "version": "0.1.10",
     "status": "local",
     "releaseUrl": null,
     "changelogUrl": null,
-    "serverRange": ">=0.1.5 <0.2.0",
+    "serverRange": ">=0.1.6 <0.2.0",
     "toolContractRange": ">=1.0.0 <2.0.0"
   },
   "server": {
-    "version": "0.1.5",
+    "version": "0.1.6",
     "toolContractRange": ">=1.0.0 <2.0.0"
   },
   "toolContract": {

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.10
+
+- With service 0.1.6 and live `master-query.v1`, request Master Query access by default for new school connections. Browser consent can add Mutation access. Explicit LEARNING and existing grants retain their scopes.
+- Advertise tools according to actual consent. The backend enforces current employee permissions. Queries can have side effects even without Mutation access.
+
 ## 0.1.9
 
 - Show the expiration date, time and time zone alongside browser links for school connection, switching, permission upgrades and disconnection. The connection itself has a separate deadline.

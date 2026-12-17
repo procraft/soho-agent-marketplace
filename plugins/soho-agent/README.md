@@ -1,4 +1,4 @@
-# SOHO Agent 0.1.9
+# SOHO Agent 0.1.10
 
 Generated client skills and remote MCP configuration. This local artifact does not publish, deploy or install anything.
 
@@ -6,7 +6,7 @@ MCP resource: https://api.soholms.com/mcp. Codex and Claude Code use separate pu
 
 ## Native Master GraphQL
 
-Master tools require live master-graphql.v1 and explicit full MASTER read+write consent. Queries may have native effects: neither data tool promises read-only/idempotent execution, and unknown executionOutcome never retries automatically. The school is native Master context, not one-org isolation: stock network/shared business operations and business orgId/orgScope args follow current employee ACL. Authenticated binding overrides, corpApiToken/portable credentials, global account/auth and AgentAccess control-plane operations remain forbidden through this API. Master consent requires full scopes with master-consent.v1. Source/backend integration, deployment and live login/editor acceptance remain separate.
+Master tools require live master-graphql.v1 and MASTER consent. With master-query.v1, read enables Query and write adds Mutation. Older backends require both scopes. Queries may have native effects: neither data tool promises read-only/idempotent execution, and unknown executionOutcome never retries automatically. The school is native Master context, not one-org isolation: stock network/shared business operations and business orgId/orgScope args follow current employee ACL. Authenticated binding overrides, corpApiToken/portable credentials, global account/auth and AgentAccess control-plane operations remain forbidden through this API. Source/backend integration, deployment and live login/editor acceptance remain separate.
 
 ## Legacy and connection controls
 
