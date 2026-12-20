@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.14
+
+- Service 0.1.10 waits up to 40 seconds for browser consent and reports HTTP 429 on `/agent/graphql` reads as `RATE_LIMITED`. After an interrupted or pending wait, soho-connect checks the same session on the next message and keeps the original link while valid.
+
 ## 0.1.13
 
 - With service 0.1.9, ordinary school connections and replacement links request reading within the selected employee’s permissions. The user can enable writing in the browser. If the server lacks support, the skill reports the need to update. Connection summaries describe granted permissions in plain language.
