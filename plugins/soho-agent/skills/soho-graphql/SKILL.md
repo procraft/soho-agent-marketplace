@@ -16,7 +16,7 @@ Use remote SOHO MCP tools. No local script, copied browser bearer or arbitrary e
 7. Execute with soho_master_graphql_query or soho_master_graphql_mutate, passing the same document/variables/fingerprint. Follow actual cursors/page limits; one page is not the whole dataset. Partial data/errors are not complete success. Read [outcomes and recovery](references/master-api.md#outcomes-and-recovery) before writing. Arbitrary Master operations have no generic idempotency key or transaction guarantee.
 8. Verify minimally in the same school: read changed fields/new object, confirm deletion or inspect asynchronous status. A verification Query can itself have effects, so choose the smallest suitable check and do not promise pure reading. Report actual completion/pending effects. Unknown Query OR Mutation outcome stops automatic repetition: keep a minimal nonsecret checkpoint and reconcile state. If ambiguous, a repeat requires a new explicit decision acknowledging possible duplicate effects. Do not switch schools for recovery.
 
-A grant's grantedScopes describes consent. The backend checks current employee rights on every operation.
+Use top-level grantedScopes from soho_context for consent. Its context.scopes describes the metadata request and can contain only read even with write consent. Verify that masterTools also advertises soho_master_graphql_mutate before writing. If consent is unclear, check soho_connect({sessionId}) without switching. The backend checks current employee rights on every operation.
 
 ## Server Code Mode
 

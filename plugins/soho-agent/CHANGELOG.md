@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.3
+
+- Keep a sufficient current school connection on repeat selection. SOHO Agent now distinguishes granted write access from the read-only credential used to inspect school metadata.
+
 ## 0.2.2
 
 - Code Mode now supports bounded parallel execution and a configurable per-replica queue. Cancelled or expired queued programs never run.
