@@ -4,7 +4,7 @@ Use only with explicit MASTER consent and live master-graphql.v1/masterTools. Th
 
 ## Connection and permission
 
-Native owner OAuth remains soho.connections.manage. With master-query.v1, soho.master.read enables schema, validation and all permitted Queries. Mutation also requires soho.master.write. Queries can create records or start work even without Mutation access. Older backends require both scopes for Master data operations. Use grantedScopes and masterTools from soho_context. Metadata credentials may be downscoped. LEARNING grants stay separate.
+Native owner OAuth remains soho.connections.manage. With master-query.v1, soho.master.read enables schema, validation and all permitted Queries. Mutation also requires soho.master.write. Queries can create records or start work even without Mutation access. Older backends require both scopes for Master data operations. Use grantedScopes and masterTools from soho_context. Metadata credentials may be downscoped.
 
 For explicit school selection use soho_connect with current session/revision, action connect/switch and accessProfile MASTER. Follow [School permissions](../../soho-connect/SKILL.md#school-permissions-and-write-consent) for capability checks and the explicit requiredWriteAccess value, including replacement links. Verify school, profile and required scopes. If requestedAccessSatisfied is false, follow [Browser decision](../../soho-connect/SKILL.md#browser-decision) to show controlUrl and controlExpiresAt before waiting once. Never repeatedly select an insufficient grant.
 
@@ -42,7 +42,5 @@ HTTP200 is insufficient. BOTH Master data channels report extensions.executionOu
 - unknown: execution may have started; errors/partial/timeout/cancellation/malformed/oversized response cannot prove no changes.
 
 No automatic retry of Query OR Mutation after unknown, auth refresh, schema refresh or transport failure. Request ID is correlation, not an idempotency receipt. Preserve minimal nonsecret intent, target IDs, hash, request ID and necessary document/variables in a user-approved safe checkpoint. Reconcile with the smallest suitable check in the original school, acknowledging that readback itself may have native effects. Ambiguous recovery requires a new explicit decision with possible duplicate/partial-effect consequences. Partial data cannot support replacing writes.
-
-Legacy soho_graphql_mutate keeps its separate schema, stable create keys and mutationOutcome/committed receipts; those guarantees do not transfer to Master executionOutcome/completed.
 
 Binary upload is not provided. A file row/URL or content update alone does not establish uploaded bytes, processing, editor compatibility or a finished course transfer.

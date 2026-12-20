@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.2.2
+
+- Code Mode now supports bounded parallel execution and a configurable per-replica queue. Cancelled or expired queued programs never run.
+
+## 0.2.1
+
+- Service 0.2.1 adds Server Code Mode through `soho_execute`. Programs can combine Master GraphQL operations within the current school connection and employee permissions. Writes require consent. A failed program may already have applied changes. Never retry it automatically.
+- The public plugin now supports Master connections only. Reconnect the school if the existing grant lacks Master access. Existing permissions do not expand automatically.
+
+## 0.2.0
+
+- Service 0.2.0 uses MCP SDK 2.6.0 and requires MCP 2026-07-28 over HTTP. Upgrade the host client before rollout. Clients limited to older revisions cannot connect.
+- Removed Soho Course PDF Transfer and its references from the universal plugin.
+
 ## 0.1.14
 
 - Service 0.1.10 waits up to 40 seconds for browser consent and reports HTTP 429 on `/agent/graphql` reads as `RATE_LIMITED`. After an interrupted or pending wait, soho-connect checks the same session on the next message and keeps the original link while valid.

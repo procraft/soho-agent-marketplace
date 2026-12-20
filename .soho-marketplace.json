@@ -2,12 +2,12 @@
   "schemaVersion": 1,
   "generator": "soho-agent-marketplace",
   "name": "soho-agent",
-  "packageVersion": "0.1.14",
+  "packageVersion": "0.2.2",
   "endpoint": "https://api.soholms.com/mcp",
   "source": {
-    "commit": "c3fc418fe88415c141fd25657148e857f78be929",
-    "releaseTag": "v0.1.14",
-    "exportSha256": "b3dcd454227e4be696bffd1cfb8485ac6b837ddabaf026f117be70ab0581e891"
+    "commit": "d957c7ae48022ae9346fd6082543e78b33723eed",
+    "releaseTag": null,
+    "exportSha256": "cf2a84173fbe84602be804796195a8886b308fd8e6a15f8136923870f3599a6d"
   },
   "files": [
     {
@@ -17,8 +17,8 @@
     },
     {
       "path": ".claude-plugin/marketplace.json",
-      "bytes": 372,
-      "sha256": "71238e651bde0b3503d7402a2f5914c976b683f04b5829cdfc040cde2c7d0301"
+      "bytes": 371,
+      "sha256": "8e0f6686954612a72fb03ffab625946b073544f8f3ce77681935ef6bf3788ea9"
     },
     {
       "path": ".gitignore",
@@ -37,13 +37,13 @@
     },
     {
       "path": "plugins/soho-agent/.claude-plugin/plugin.json",
-      "bytes": 198,
-      "sha256": "20aa9e3f5d61e0729cbf7cfd90a5dbf629c763e6afc830c28548eda7a502e67e"
+      "bytes": 197,
+      "sha256": "e44282be86d70a81ea9429b21ba31f0f5c3b24528664bf3d80155f2bfc69dc3a"
     },
     {
       "path": "plugins/soho-agent/.codex-plugin/plugin.json",
-      "bytes": 217,
-      "sha256": "ced8a43408881a3bfe374bd753d3e6ca7737d9550a6e82c9cbde7666408cc827"
+      "bytes": 216,
+      "sha256": "a35421f497f793e8322524e32c4ae09b3daab4359e7b5b83bf43bc78492422cd"
     },
     {
       "path": "plugins/soho-agent/.mcp.json",
@@ -52,8 +52,8 @@
     },
     {
       "path": "plugins/soho-agent/CHANGELOG.md",
-      "bytes": 8165,
-      "sha256": "d116d11d0e699f964658e4c91f0a5801e7192dce277a8897b29b5e4d8ffced53"
+      "bytes": 9031,
+      "sha256": "6e00a008cf2afef8a7ee740437a951483b244e8e541788d335ca0c28ce8a0551"
     },
     {
       "path": "plugins/soho-agent/mcp-claude.json",
@@ -62,13 +62,13 @@
     },
     {
       "path": "plugins/soho-agent/README.md",
-      "bytes": 2159,
-      "sha256": "e7f9bb4b84884190d7c408c5dd53c819b4dfee5f67660274e9c605b9597debff"
+      "bytes": 2238,
+      "sha256": "6b65d1c59001b173e551f0e27af2b3c1dc45ab2916dcab016417cd5babf5cf8e"
     },
     {
       "path": "plugins/soho-agent/release-metadata.json",
-      "bytes": 382,
-      "sha256": "c36577d7080ba2df9b07e4a727a99de54d38c2cae9c79aa944368f0a6366cd0b"
+      "bytes": 380,
+      "sha256": "d596c58a7032f7331ed75e3af5de0cf9ec4943cf26d1602e6a63421b14e05068"
     },
     {
       "path": "plugins/soho-agent/scripts/distribution-lib.mjs",
@@ -87,73 +87,43 @@
     },
     {
       "path": "plugins/soho-agent/skills/soho-connect/SKILL.md",
-      "bytes": 12765,
-      "sha256": "9df7511992fac19a8a0a048fc33a3804482d5a7b6239ac716afda5c4f80c5a14"
+      "bytes": 12155,
+      "sha256": "169248f6712abc6c74db1518fc0ecb4422002a7dd9c9cd0bd25ea805214798fe"
     },
     {
       "path": "plugins/soho-agent/skills/soho-connection/references/native-reconnect.md",
-      "bytes": 2032,
-      "sha256": "594bfefc6c7b5e47c0b3d4a414662103e275d932cb369699fce5f5e63047c51b"
+      "bytes": 2021,
+      "sha256": "d90b6d97c2620d3060a4c303559d6fe622fda3d2648a59200c9c3b9c707bbb33"
     },
     {
       "path": "plugins/soho-agent/skills/soho-connection/SKILL.md",
-      "bytes": 4798,
-      "sha256": "7d3db8d8d17d39e552da9c66453c4bfe3c5c00fdc7059fae172f58461e73a4fb"
-    },
-    {
-      "path": "plugins/soho-agent/skills/soho-course-pdf-transfer/references/graphql-soho.md",
-      "bytes": 7015,
-      "sha256": "ef209a1b9cc84616af0089f1363a3eb009ca2458936bf9e78780385ee9d9b0ee"
-    },
-    {
-      "path": "plugins/soho-agent/skills/soho-course-pdf-transfer/references/rich-text.md",
-      "bytes": 3173,
-      "sha256": "1b8ac304a1bccb170e8bbc6be2e2e5e9acd4f65ce8f09c67f8fe1583da641e34"
-    },
-    {
-      "path": "plugins/soho-agent/skills/soho-course-pdf-transfer/references/transfer-manifest.md",
-      "bytes": 3747,
-      "sha256": "9dd13248a2fcbb96d9f7f230f50318fa8aa3176f68fbd476950dd7fc6789fb32"
-    },
-    {
-      "path": "plugins/soho-agent/skills/soho-course-pdf-transfer/SKILL.md",
-      "bytes": 7862,
-      "sha256": "985f7688a5ea6d1306bf827e5c930b460141fe5ac25edbd0b2e5a1a722d1c19a"
-    },
-    {
-      "path": "plugins/soho-agent/skills/soho-graphql/references/agent-api.md",
-      "bytes": 4866,
-      "sha256": "114e1b2ac835267cfdb9ef54ae532329062718e77800d9910346124192aad9a3"
-    },
-    {
-      "path": "plugins/soho-agent/skills/soho-graphql/references/examples.md",
-      "bytes": 1890,
-      "sha256": "35ee78e73b89a9016da72c706629e11760fb3253280c054af543c01d3d56e673"
+      "bytes": 3933,
+      "sha256": "a41adb3513fa3a37adf3d4397f2b7c24d3fac589ac459b83117c5df26c8c5833"
     },
     {
       "path": "plugins/soho-agent/skills/soho-graphql/references/master-api.md",
-      "bytes": 7189,
-      "sha256": "c90d01f22748a58f2e15659f97acf6a79fac443b0bff432495a642ac8515b063"
+      "bytes": 6973,
+      "sha256": "cdb4f12722b375c7f1d32e8005aab9698ce2c8f9c0406da1aa1bba00d8b0a4bd"
     },
     {
       "path": "plugins/soho-agent/skills/soho-graphql/SKILL.md",
-      "bytes": 5301,
-      "sha256": "2ca6014044102f0fbf3be991a88baed1a248408324d1346355c35efafd48c436"
+      "bytes": 6928,
+      "sha256": "2007c4dc96ccdc3c60b0bfdf7c756fe10fac3a018b10a8a8cf18fcdcb5a756f6"
     },
     {
       "path": "README.en.md",
-      "bytes": 14035,
-      "sha256": "6bd06e28096af2d540659f54db9af293e77436a62e4bf022852dcae9bfcfb263"
+      "bytes": 1375,
+      "sha256": "22258f0bec8f762f582f6effe8abea2ec195be158d2f35257738ba3c1922f1f2"
     },
     {
       "path": "README.kk.md",
-      "bytes": 16070,
-      "sha256": "a4583e25d16718a88516c5d3eaa91d97d5f92fc070bdd269a6403aa42e0d6fa7"
+      "bytes": 2479,
+      "sha256": "5cd4506271d8ba52b358579d33d1f064a0dd56ae33293db85180c63c3892df91"
     },
     {
       "path": "README.md",
-      "bytes": 17478,
-      "sha256": "8b425e5971bef7f28635e1e9bac5ddc11870b0bc517931dbe15e6d68fdc900b5"
+      "bytes": 2158,
+      "sha256": "9d53846e0e1aa610b218b63cadee2b5a67f2133b716206fb496b91306d741593"
     },
     {
       "path": "scripts/verify-marketplace.mjs",
