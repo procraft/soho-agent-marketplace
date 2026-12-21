@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.6
+
+- Add soho-course-management for course and package creation. Select the wizard's grouping mode and verify enrollment groups per package and flow.
+
 ## 0.2.5
 
 - Expose quota usage and capacity. Allow 300 requests per principal per minute and four concurrent programs per pod with 24 waiting slots.
