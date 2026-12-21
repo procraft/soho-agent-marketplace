@@ -13,6 +13,7 @@ Authenticated school/actor/grant/context/endpoint wrapper overrides are unavaila
 ## Discovery and documents
 
 - soho_master_graphql_schema view catalog with first/after: bounded root catalog/policy/pagination.
+- view types with typeNames (when advertised): 1–20 distinct names, one ordered data.schema.types array under one fingerprint. Prefer this to a sequence of single-type calls. Split oversized batches. Stop on RATE_LIMITED and respect retryAfter in seconds.
 - view type with typeName: current type, arguments, input fields/enums and recursive type references.
 - view sdl/introspection: full projection within caps; use catalog/type on size error.
 - soho_master_graphql_validate: contextId, document, variables, operationName, expectedSchemaSha256 and executionChannel query/mutate. It runs no domain resolvers and reserves no ACL.

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.5
+
+- Expose quota usage and capacity. Allow 300 requests per principal per minute and four concurrent programs per pod with 24 waiting slots.
+- Batch up to 20 Master types per schema call. Report retryAfter in seconds for timed throttling without replaying data operations.
+- Add internal MCP request metrics and structured diagnostics for tool errors and rate limits.
+
 ## 0.2.4
 
 - The MCP service now negotiates the protocol version when Codex requests `2025-06-18` during initial connection or reconnection.
