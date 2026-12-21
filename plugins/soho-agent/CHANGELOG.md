@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.4
+
+- The MCP service now negotiates the protocol version when Codex requests `2025-06-18` during initial connection or reconnection.
+
 ## 0.2.3
 
 - Keep a sufficient current school connection on repeat selection. SOHO Agent now distinguishes granted write access from the read-only credential used to inspect school metadata.

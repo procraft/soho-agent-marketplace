@@ -1,8 +1,8 @@
-# SOHO Agent 0.2.3
+# SOHO Agent 0.2.4
 
 Generated client skills and remote MCP configuration. This local artifact does not publish, deploy or install anything.
 
-MCP resource: https://api.soholms.com/mcp. The client must support MCP 2026-07-28. Codex and Claude Code use separate public OAuth client settings. Native owner OAuth remains soho.connections.manage. Choose a conversation school context with soho-connect; new or insufficient consent uses browser controls.
+MCP resource: https://api.soholms.com/mcp. The service supports Codex initialize (2025-06-18) and server/discover (2026-07-28). Codex and Claude Code use separate public OAuth client settings. Native owner OAuth remains soho.connections.manage. Choose a conversation school context with soho-connect; new or insufficient consent uses browser controls.
 
 ## Native Master GraphQL
 

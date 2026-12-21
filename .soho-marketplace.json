@@ -2,12 +2,12 @@
   "schemaVersion": 1,
   "generator": "soho-agent-marketplace",
   "name": "soho-agent",
-  "packageVersion": "0.2.3",
+  "packageVersion": "0.2.4",
   "endpoint": "https://api.soholms.com/mcp",
   "source": {
-    "commit": "65c33d8e982c8b658ee21ee06f5bcf89cd53d8cb",
+    "commit": "a5533c7367cb781a68ed17005221f7e6adcba52e",
     "releaseTag": null,
-    "exportSha256": "6d625039db31b5def938a7b198f9cde11fd19dd1afb5bdbab7d12bc796427f57"
+    "exportSha256": "dcd39566a2f357c28d4f0772c308c0cf165ae2c1224704aee49f1c83108ca42f"
   },
   "files": [
     {
@@ -18,7 +18,7 @@
     {
       "path": ".claude-plugin/marketplace.json",
       "bytes": 371,
-      "sha256": "69e4803c7ef9fca0aec4305e34da6d9c67f3f92c64e2b46c9543aab45606ca44"
+      "sha256": "33d19551170a445728023e236c9859a371dc5fd1850793aba8709b3600e0f0a3"
     },
     {
       "path": ".gitignore",
@@ -38,12 +38,12 @@
     {
       "path": "plugins/soho-agent/.claude-plugin/plugin.json",
       "bytes": 197,
-      "sha256": "13d6362d98f91cd33c89417ffa9d8bc36436d2bd0535dc1bed035f9b99da9349"
+      "sha256": "b2fc721c15ae7213d30d22a7c8f0ee87831cd807097a3746955e14bfd5b7ec10"
     },
     {
       "path": "plugins/soho-agent/.codex-plugin/plugin.json",
       "bytes": 216,
-      "sha256": "0ada8edb7174c419bd8f34f6eea615cfbe7adfef3b9a1771104ca8c535310be5"
+      "sha256": "b55ad873ebd4fd361739db965a25d68745b173a38d42df38f5c0f5f8b36844c3"
     },
     {
       "path": "plugins/soho-agent/.mcp.json",
@@ -52,8 +52,8 @@
     },
     {
       "path": "plugins/soho-agent/CHANGELOG.md",
-      "bytes": 9222,
-      "sha256": "089a6e4d0bdc8972a12c331233f3c395e462ab18b87fb759d28b7a14ba49ace7"
+      "bytes": 9363,
+      "sha256": "4096440c33b16256f5674fbc10be091388ef342b04fe880575277cd7e41183b7"
     },
     {
       "path": "plugins/soho-agent/mcp-claude.json",
@@ -62,13 +62,13 @@
     },
     {
       "path": "plugins/soho-agent/README.md",
-      "bytes": 2238,
-      "sha256": "ec43e4bcdc6043bf188ca2935498915a01c26e6b59f493aa8ac1b434323707d2"
+      "bytes": 2283,
+      "sha256": "687e33dfc1a79940e3e63bd2c9bcaecc5088dbe38a9c309d96ec2b2da1b42838"
     },
     {
       "path": "plugins/soho-agent/release-metadata.json",
       "bytes": 380,
-      "sha256": "aaf635fbedd977bc2a59a15cbe0d6301fe98a62ef9f143ae53dacf20b9dd0ecf"
+      "sha256": "82af30d45f5d3ec302686e4098fe28eb11e1cff2a1b288adbaf1a9237c47d476"
     },
     {
       "path": "plugins/soho-agent/scripts/distribution-lib.mjs",
