@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { lstat, readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -28,6 +29,13 @@ export async function publicFiles(root, { ignoreRefreshLock = false } = {}) {
     for (const item of await readdir(path.join(root, relative), { withFileTypes: true })) {
       if (!relative && ignoreRefreshLock && item.name === '.soho-refresh-lock') {
         if (!item.isDirectory()) throw new Error('Invalid marketplace refresh lock');
+        continue;
+      }
+      // An IDE can attach an untracked project to a local checkout. Keep standalone exports strict.
+      if (!relative && item.name === '.idea' && item.isDirectory() &&
+          await lstat(path.join(root, '.git')).then(stat => stat.isDirectory(), () => false)) {
+        const tracked = execFileSync('git', ['-c', 'core.fsmonitor=false', 'ls-files', '--', '.idea/'], { cwd: root });
+        if (tracked.length) throw new Error('Tracked IDE files in marketplace');
         continue;
       }
       if (!relative && item.name === '.git') {

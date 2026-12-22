@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.2.10
+
+- Surface bounded Master diagnostics and distinguish unknown execution outcomes without automatic retries.
+- Guide installment schedules in the school time zone, client imports with conflict handling, and per-item verification for batches.
+
+## 0.2.9
+
+- Run public MCP and internal Code Mode on separate ports in one process, with one bounded worker queue and backend-only network access to the internal port.
+
+## 0.2.8
+
+- Authenticate private Code Mode calls and callbacks over internal HTTP with a dedicated service token. Public MCP access and the embedded.v1 tool contract are unchanged.
+
+## 0.2.7
+
+- Add a private read-only schedule integration and shared rules for handling school data. Public MCP tools remain unchanged.
+
 ## 0.2.6
 
 - Add soho-course-management for course and package creation. Select the wizard's grouping mode and verify enrollment groups per package and flow.

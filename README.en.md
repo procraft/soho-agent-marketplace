@@ -4,6 +4,16 @@
 
 SOHO Agent connects Codex and local Claude Code sessions to your SOHO.LMS school. You can look up data and make changes within the permissions of your staff account and connection.
 
+## Skills
+
+| Skill | What it does |
+| --- | --- |
+| [soho-connect](plugins/soho-agent/skills/soho-connect/SKILL.md) | Selects a school for this chat and shows which staff account the agent uses. |
+| [soho-connection](plugins/soho-agent/skills/soho-connection/SKILL.md) | Lists your SOHO connections, permissions and expiration dates. Helps you reconnect. |
+| [soho-course-management](plugins/soho-agent/skills/soho-course-management/SKILL.md) | Sets up courses, cohorts, packages, installments, access periods and automatic group enrollment. |
+| [soho-client-import](plugins/soho-agent/skills/soho-client-import/SKILL.md) | Checks client lists for duplicates and conflicting contacts, creates accounts and links students to supervisors. |
+| [soho-graphql](plugins/soho-agent/skills/soho-graphql/SKILL.md) | Looks up school data through GraphQL, validates requests and applies authorized changes. |
+
 ## Quick start
 
 Paste this request into your chat.

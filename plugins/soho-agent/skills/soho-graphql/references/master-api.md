@@ -34,6 +34,16 @@ For content/settings use complete current data and supported input conversion. O
 
 Validation diagnostics retain safe schema identifiers, suggestions, locations and codes without reflecting private variable/exception values. valid:true means structural/coercion/bounds checks passed without domain resolvers, not that subsequent execution must succeed. Respect runtime limits; do not bypass them with unbounded parallel calls. Full consent is not permission to invent unrelated effects beyond the user's request.
 
+### Repair rejected documents before execution
+
+Use optional diagnostics when present. On older deployments inspect the smallest relevant schema types and narrow the validation document. Keep private values out of reports.
+
+- GRAPHQL_PARSE_FAILED: check locations and repair syntax.
+- GRAPHQL_VALIDATION_FAILED: inspect the indicated typeName, fieldName and argument definitions. Check selection shape and variable types.
+- GRAPHQL_COERCION_FAILED: follow the path including list indices (a `*` can mean an unknown index), compare expectedType and reason with the input schema. Correct the mapping before validating more rows. Never use a mutation to probe input types.
+- GRAPHQL_BOUNDS_EXCEEDED: compare limit, actual and maximum. For cost, remove unrelated selections and reduce nested lists by resolving a narrower node. Smaller result sets alone may leave static cost unchanged. For depth, shorten the path. For size, reduce the document or variable batch. Split reads only where they can be correlated safely. Preserve required replacement inputs and one mutation root.
+- MASTER_OUTCOME_UNKNOWN: a reason can guide investigation but cannot prove that nothing ran. Follow recovery below.
+
 ## Outcomes and recovery
 
 HTTP200 is insufficient. BOTH Master data channels report extensions.executionOutcome:

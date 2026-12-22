@@ -1,0 +1,12 @@
+# Batch execution
+
+Use [SOHO GraphQL](../SKILL.md) for every call and [recovery](master-api.md#outcomes-and-recovery) on interruption. A batch is a workflow in this conversation. It has no server job, rollback or automatic resume.
+
+1. Build a working list before writes. Keep source key, target ID if known, action, prerequisite keys, planned call order, outcome, verified fields and safe issue code per step. Deduplicate by resolved target and action. Group overlapping writes together, including repeated people and multiple flows of one tariff. A conflict blocks dependent steps too.
+2. Preview distinct creates, updates, reuses, links, exclusions and decisions needed. Resolve choices together. While waiting, only process independent work already authorized if the user permits partial progress. For an all-or-nothing request, explain the lack of a transaction and do not start separate mutations.
+3. Run small sequential chunks. Budget for discovery, validation, writes and verification. For example, four items each needing validate + mutate + validate + query take 16 calls before discovery. Reduce the chunk for latency or size. Record results between chunks. Keep business values in variables, never interpolate spreadsheet cells into code or GraphQL.
+4. Validate the exact variables for each item. On a known isolated source issue or confirmed item-specific input rejection before execution, record it and continue independent items. A failed tool or program, shared shape error, rate limit, consent or context change, unknown outcome or unexpected response stops execution. Do not catch and ignore exceptions. Stop at the first RATE_LIMITED even during validation.
+5. After each completed mutation require the expected target and verify its effects. Keep dependent steps blocked until confirmed. On interruption match recorded data calls against the planned sequence. Missing replies after dispatch may mean effects occurred. Recheck context, live state and prerequisites before building a new list of outstanding steps. Never automatically replay the program or a possibly executed operation.
+6. [Report by action](../SKILL.md#report-what-was-verified) with separate totals for source rows, unique targets and verified changes. Do not put secrets, raw contacts, full payloads or context selectors in the report.
+
+Example: A and B share a disputed recipient, C is independent. Hold A and B together, process authorized C. If C's creation succeeds but its follow-up link returns unknown, reconcile the link by IDs. Never create C again to recover the link.
