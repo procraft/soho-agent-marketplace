@@ -2,12 +2,12 @@
   "schemaVersion": 1,
   "generator": "soho-agent-marketplace",
   "name": "soho-agent",
-  "packageVersion": "0.2.10",
+  "packageVersion": "0.2.11",
   "endpoint": "https://api.soholms.com/mcp",
   "source": {
-    "commit": "1fc3d75d6ae183adf0494259fb02fd60f75acc06",
+    "commit": "5cef09b4453c83f7603e1af19f42b0c04702c6cf",
     "releaseTag": null,
-    "exportSha256": "9a0d976ac700d182396ca3c7cc177a640965d8369a0aa2923851ffb16cac37aa"
+    "exportSha256": "c6ba79985f37cccdb3b870dcb7647d0f58475792ee119c21f7dd7642c8d1bc49"
   },
   "files": [
     {
@@ -18,7 +18,7 @@
     {
       "path": ".claude-plugin/marketplace.json",
       "bytes": 372,
-      "sha256": "879add9a24bd3a892508e1b679523af3fb826ed36c079174658fe138c7614b31"
+      "sha256": "280c8f68ad9c6137eb7e38176f3d4262a1ccfe168708c1fac8d32453d5d65fc3"
     },
     {
       "path": ".gitignore",
@@ -38,12 +38,12 @@
     {
       "path": "plugins/soho-agent/.claude-plugin/plugin.json",
       "bytes": 198,
-      "sha256": "3ab37a50a63a656db9eda4dbeaae2ffc86d89e22145bcdeb4506aa7692634dd6"
+      "sha256": "40e03aa15c12440d44ac9b31c267fa735c7c231103ad8cde591ac087feb22db9"
     },
     {
       "path": "plugins/soho-agent/.codex-plugin/plugin.json",
       "bytes": 217,
-      "sha256": "e471e1598a0f0fe7795db33234208203e098d64d40f3e78772ee448f53e1076e"
+      "sha256": "441d2c917d5c3d0e3c6e43da1312b2d08fc87138fcd075a2a6229849c9c834c4"
     },
     {
       "path": "plugins/soho-agent/.mcp.json",
@@ -52,8 +52,8 @@
     },
     {
       "path": "plugins/soho-agent/CHANGELOG.md",
-      "bytes": 10637,
-      "sha256": "de6409a69bc2c21d69a44ef6d66455c8da67ab86cdbf02524819f9d84c1286b3"
+      "bytes": 10804,
+      "sha256": "90dd8160237b316d8b2923cebf2aabe22093e49c64d524b6bd07dd8abc3ebf2f"
     },
     {
       "path": "plugins/soho-agent/mcp-claude.json",
@@ -62,13 +62,13 @@
     },
     {
       "path": "plugins/soho-agent/README.md",
-      "bytes": 2408,
-      "sha256": "e705a80c6aa9ae61b6479b7ee5681ac45cd2ba531e9f74a2ea94fb2d2b738b87"
+      "bytes": 2450,
+      "sha256": "956c27b5ad4cbf285ed49949cec3b8c41dacccf8bf4e2290eb8219908d669660"
     },
     {
       "path": "plugins/soho-agent/release-metadata.json",
       "bytes": 382,
-      "sha256": "1923f33f9913456fa7c4d062f1de04f9a04cb69e462823bb643eaa14d015e9b8"
+      "sha256": "07417be65973081beca6dd74d009a1efe6c5b72212a5f69a85433ee2e9624c40"
     },
     {
       "path": "plugins/soho-agent/scripts/distribution-lib.mjs",
@@ -116,6 +116,11 @@
       "sha256": "271a7fc9b9c2aa3e04d2baad664bf229d5ee0b7ca15b5586a5d7aa53beba6d5f"
     },
     {
+      "path": "plugins/soho-agent/skills/soho-daily/SKILL.md",
+      "bytes": 6827,
+      "sha256": "836ca4523e829f0fd6d9738f10d9b47dae742829f2e2191d6e24a225220d7a1d"
+    },
+    {
       "path": "plugins/soho-agent/skills/soho-graphql/references/batches.md",
       "bytes": 2568,
       "sha256": "c7d7c1fb54c524b32fd9fdebd87354ddab750c6c3e418d6e7181037827200a75"
@@ -132,23 +137,23 @@
     },
     {
       "path": "plugins/soho-agent/skills/soho-graphql/SKILL.md",
-      "bytes": 9287,
-      "sha256": "0135925bd31a5ca51cdcfb632a22bbacff1c5030468bd5a1f5edfdc72439e31e"
+      "bytes": 9469,
+      "sha256": "802d225ece3dfc0e2bba9ded97bc75a79bde060e8c948c82aedf79531a19cf96"
     },
     {
       "path": "README.en.md",
-      "bytes": 2274,
-      "sha256": "31163b4e64594902ec7e60c3962db42ea19c92615fe835193c01652f8eeb9456"
+      "bytes": 2507,
+      "sha256": "e4a37c22dec6e2a5ef7bad5b2b8897df2d20596c5ebf739b9f5ba1d2e932dda4"
     },
     {
       "path": "README.kk.md",
-      "bytes": 4093,
-      "sha256": "75f853dfa6355acebc610e859e6311e07fc7f9a28a7e9fbf09bf34f777b6f098"
+      "bytes": 4457,
+      "sha256": "d1ba1753b5ae49347a860e3075d5350438943f0416a54856f861c146fb721a30"
     },
     {
       "path": "README.md",
-      "bytes": 3488,
-      "sha256": "b387d6d09004b1bffd7450580fa53c2f04c2b9d6846d4469817f7f4fbf524d9e"
+      "bytes": 3850,
+      "sha256": "970546fc0e11b59d8456905c80963db7e97e17c1643ce1e89d531a1ca22610f8"
     },
     {
       "path": "scripts/verify-marketplace.mjs",

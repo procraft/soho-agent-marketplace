@@ -8,6 +8,7 @@ SOHO Agent подключает Codex и локальный Claude Code к ва�
 
 | Навык | Что делает |
 | --- | --- |
+| [soho-daily](plugins/soho-agent/skills/soho-daily/SKILL.md) | Напишите **SOHO утро**, чтобы проверить и обновить плагин, или **SOHO вечер**, чтобы получить два Markdown-файла со сводкой за день и диагностикой проблем по доступным чатам. |
 | [soho-connect](plugins/soho-agent/skills/soho-connect/SKILL.md) | Выбирает школу для текущего чата и показывает, от имени какого сотрудника работает агент. |
 | [soho-connection](plugins/soho-agent/skills/soho-connection/SKILL.md) | Показывает ваши подключения к SOHO, их права и сроки действия. Помогает переподключиться. |
 | [soho-course-management](plugins/soho-agent/skills/soho-course-management/SKILL.md) | Настраивает курсы, потоки, пакеты, рассрочки, сроки доступа и автоматическое зачисление в группы. |

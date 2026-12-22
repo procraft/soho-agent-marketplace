@@ -8,6 +8,7 @@ SOHO Agent Codex пен жергілікті Claude Code сеансын SOHO.LMS
 
 | Дағды | Не істейді |
 | --- | --- |
+| [soho-daily](plugins/soho-agent/skills/soho-daily/SKILL.md) | Плагинді тексеріп, жаңарту үшін **SOHO таң** деп жазыңыз. Қолжетімді чаттар бойынша күндік қорытынды мен қателер туралы екі Markdown файлын алу үшін **SOHO кеш** деп жазыңыз. |
 | [soho-connect](plugins/soho-agent/skills/soho-connect/SKILL.md) | Осы чат үшін мектепті таңдайды және агент қай қызметкердің атынан жұмыс істейтінін көрсетеді. |
 | [soho-connection](plugins/soho-agent/skills/soho-connection/SKILL.md) | SOHO жүйесіндегі қосылымдарыңызды, рұқсаттарыңызды және олардың жарамдылық мерзімін көрсетеді. Қайта қосылуға көмектеседі. |
 | [soho-course-management](plugins/soho-agent/skills/soho-course-management/SKILL.md) | Курстарды, оқу ағындарын, пакеттерді, бөліп төлеу кестесін, қолжетімділік мерзімін және топтарға автоматты түрде тіркеуді реттейді. |

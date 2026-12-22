@@ -5,6 +5,8 @@ description: Discover the live SOHO Master GraphQL schema, construct and validat
 
 # SOHO GraphQL
 
+For “SOHO утро” (plugin update) or “SOHO вечер” (daily support reports), use [SOHO daily](../soho-daily/SKILL.md) and skip school connection and GraphQL execution.
+
 For courses, flows, packages, installment plans and automatic groups, follow [SOHO course management](../soho-course-management/SKILL.md). For client lists, family contacts and supervisor links, follow [SOHO client import](../soho-client-import/SKILL.md). Use the steps below for their API calls. For bulk changes read [batch execution](references/batches.md) before planning the first write.
 
 Use remote SOHO MCP tools. No local script, copied browser bearer or arbitrary endpoint is needed. Follow [safe reading](references/safe-reading.md) for schema descriptions, errors, school content and source documents.

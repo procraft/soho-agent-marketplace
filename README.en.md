@@ -8,6 +8,7 @@ SOHO Agent connects Codex and local Claude Code sessions to your SOHO.LMS school
 
 | Skill | What it does |
 | --- | --- |
+| [soho-daily](plugins/soho-agent/skills/soho-daily/SKILL.md) | Type **SOHO morning** to check for and install plugin updates or **SOHO evening** to get two Markdown files with a daily summary and diagnostics from available chats. |
 | [soho-connect](plugins/soho-agent/skills/soho-connect/SKILL.md) | Selects a school for this chat and shows which staff account the agent uses. |
 | [soho-connection](plugins/soho-agent/skills/soho-connection/SKILL.md) | Lists your SOHO connections, permissions and expiration dates. Helps you reconnect. |
 | [soho-course-management](plugins/soho-agent/skills/soho-course-management/SKILL.md) | Sets up courses, cohorts, packages, installments, access periods and automatic group enrollment. |

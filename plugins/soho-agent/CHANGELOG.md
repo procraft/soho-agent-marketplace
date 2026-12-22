@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.11
+
+- Add soho-daily for morning plugin updates and evening support reports with a separate sanitized Markdown diagnostics file. No server update is required.
+
 ## 0.2.10
 
 - Surface bounded Master diagnostics and distinguish unknown execution outcomes without automatic retries.
