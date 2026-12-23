@@ -12,7 +12,7 @@ SOHO Agent Codex пен жергілікті Claude Code сеансын SOHO.LMS
 | [soho-connect](plugins/soho-agent/skills/soho-connect/SKILL.md) | Осы чат үшін мектепті таңдайды және агент қай қызметкердің атынан жұмыс істейтінін көрсетеді. |
 | [soho-connection](plugins/soho-agent/skills/soho-connection/SKILL.md) | SOHO жүйесіндегі қосылымдарыңызды, рұқсаттарыңызды және олардың жарамдылық мерзімін көрсетеді. Қайта қосылуға көмектеседі. |
 | [soho-course-management](plugins/soho-agent/skills/soho-course-management/SKILL.md) | Курстарды, оқу ағындарын, пакеттерді, бөліп төлеу кестесін, қолжетімділік мерзімін және топтарға автоматты түрде тіркеуді реттейді. |
-| [soho-lesson-management](plugins/soho-agent/skills/soho-lesson-management/SKILL.md) | Бар модульде мәтіні мен бейне сілтемесі бар сабақ жобаларын жасайды және сақталған блоктарды тексереді. |
+| [soho-lesson-management](plugins/soho-agent/skills/soho-lesson-management/SKILL.md) | Мәтін, бейне сілтемелері, тіркемелер, кірістірілген суреттер және тесттері бар сабақ жобаларын жасайды. Блоктардың ретін және сұрақтар санын тексеріп, импорт кезіндегі ескертулерді хабарлайды. |
 | [soho-client-import](plugins/soho-agent/skills/soho-client-import/SKILL.md) | Клиенттер тізіміндегі қайталанатын жазбалар мен байланыс деректеріндегі сәйкессіздіктерді анықтайды, аккаунттар құрады және оқушыларды бақылаушылармен байланыстырады. |
 | [soho-graphql](plugins/soho-agent/skills/soho-graphql/SKILL.md) | GraphQL арқылы мектеп деректерін іздейді, сұрауларды тексереді және рұқсат етілген өзгерістерді енгізеді. |
 

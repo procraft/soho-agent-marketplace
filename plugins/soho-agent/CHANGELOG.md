@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.13
+
+- Compile batches of up to 32 complete v4 lesson manifests locally with the packaged Python helper. The host can inspect counts without copying source material or generated plans into chat. Writes still use the authorized Master tools one step at a time.
+
+- Import quizzes into new academic drafts through soho-lesson-management. Preserve order with text, video, attachments and inline images, check each saved homework and surface import warnings. Requires the existing academicLessonImportQuiz operation on the connected Master schema. Files are prepared outside MCP and represented by permanent public HTTPS URLs only.
+
 ## 0.2.12
 
 - Add soho-lesson-management for new academic lesson drafts with formatted text and linked videos. Check the target and read back all blocks through the existing Master tools. No server update is required.

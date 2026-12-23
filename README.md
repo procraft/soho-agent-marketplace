@@ -12,7 +12,7 @@ SOHO Agent подключает Codex и локальный Claude Code к ва�
 | [soho-connect](plugins/soho-agent/skills/soho-connect/SKILL.md) | Выбирает школу для текущего чата и показывает, от имени какого сотрудника работает агент. |
 | [soho-connection](plugins/soho-agent/skills/soho-connection/SKILL.md) | Показывает ваши подключения к SOHO, их права и сроки действия. Помогает переподключиться. |
 | [soho-course-management](plugins/soho-agent/skills/soho-course-management/SKILL.md) | Настраивает курсы, потоки, пакеты, рассрочки, сроки доступа и автоматическое зачисление в группы. |
-| [soho-lesson-management](plugins/soho-agent/skills/soho-lesson-management/SKILL.md) | Создаёт черновики уроков с текстом и видео по ссылке в существующем модуле и проверяет сохранённые блоки. |
+| [soho-lesson-management](plugins/soho-agent/skills/soho-lesson-management/SKILL.md) | Создаёт черновики уроков с текстом, видео по ссылке, вложениями, встроенными изображениями и тестами. Проверяет порядок блоков и число вопросов, сообщает о предупреждениях при импорте. |
 | [soho-client-import](plugins/soho-agent/skills/soho-client-import/SKILL.md) | Проверяет список клиентов на дубли и расхождения в контактах, создаёт аккаунты и связывает учеников с наблюдателями. |
 | [soho-graphql](plugins/soho-agent/skills/soho-graphql/SKILL.md) | Ищет данные школы через GraphQL, проверяет запросы и выполняет разрешённые изменения. |
 

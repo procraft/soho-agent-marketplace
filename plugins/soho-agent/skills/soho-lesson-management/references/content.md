@@ -1,6 +1,6 @@
-# Text and linked video
+# Lesson content
 
-Accept a title and an ordered nonempty list of Text and Video blocks. For a prepared manifest require numeric `schema_version: 4`, no `unsupported` or `unmapped_links`, and no uploads. Keep manual follow-ups and review warnings for the caller. A host may supply the following data inline. Remote tools cannot open a local path.
+Accept a title and an ordered nonempty list of Text, Video, Attachment or [Quiz](quiz-import.md) blocks. Keep a Quiz as a separate import step, including any supported question images in its source. For a prepared manifest require numeric `schema_version: 4`, no `unsupported` or `unmapped_links`. Files are prepared outside MCP by a trusted local uploader and represented only by metadata plus permanent public HTTPS URLs. Keep manual follow-ups and review warnings for the caller. Remote tools cannot open a local path or receive file bytes.
 
 ```json
 {
@@ -15,7 +15,15 @@ Accept a title and an ordered nonempty list of Text and Video blocks. For a prep
 }
 ```
 
-- Preserve learner-facing wording, language, headings, labels, emphasis, links and block boundaries. Use an empty name for unnamed blocks. Never convert a quiz, attachment, embedded image or unknown widget into plain text. Reject nonempty assets even if the corresponding image appears unused.
+- Preserve learner-facing wording, language, headings, labels, emphasis, links and block boundaries. Use an empty name for unnamed blocks. Never convert a quiz, attachment, embedded image or unknown widget into plain text. For Text reject unused assets, while resolving every referenced image asset through the prepared upload metadata.
+- An Attachment has `files` with `name`, `mimeType`, `size`, optional `lastModified`, optional positive integer `fileId`, and a resolved `publicUrl`. Require a permanent absolute `https://` URL with no query or fragment, and reject signed or expiring URLs. When the trusted uploader returns `fileId`, preserve it and require it in the write/read-back. `fileId` is the LMS file identifier and differs from the string UUID `attachDatas.uid`. Emit `attachment: {name, isPreventDownload: false, attachDatas: [{uid, fileId, name, mimeType, size, lastModified, url}]}`. Preserve source order and use a stable UUID per attachment data item.
+- Inline images in ProseMirror `content` use an image node with `attrs.assetId`, `alt`, optional `title` and `layoutClass`. Resolve `assetId` through the block's `assets` list to a prepared `publicUrl`, then render `<img src="...">` in the Text `bodyProse` HTML and the same `src` in its JSON. Reject unresolved assets, non-HTTPS URLs, query-bearing/signed URLs and unsupported layout classes.
+
+For example, the normalized Attachment block becomes the following content item after the local uploader has resolved `publicUrl`:
+
+```json
+{"uid":"8d8a4c10-3d5c-5f6e-9af7-7b6df5d9b011","kind":"Attachment","indexKeyInternal":"","attachment":{"name":"Workbook","isPreventDownload":false,"attachDatas":[{"uid":"4e3b2b65-1c2a-5e76-a0d5-3d9d76e4a702","fileId":4821,"name":"workbook.pdf","mimeType":"application/pdf","size":12345,"lastModified":0,"url":"https://cdn.example.org/files/workbook.pdf"}]}}
+```
 - Use a distinct stable UUID string per block for this lesson. Preserve the caller's prepared UUIDs. Keep array order. For new items use `indexKeyInternal: ""` and compare actual order after saving, since the server can assign keys.
 - Video uses `video: {name, url}` with the supplied external player URL. Do not set a hosted video ID. Preserve normalized provider parameters. Never fetch arbitrary links, forward credentials or embed executable HTML. Use safe absolute HTTP(S) links without userinfo or access tokens.
 - Text uses `text: {name, bodyProse: {json, html}}`. Both values are strings derived from the same content. The JSON string encodes a ProseMirror state with a doc and text selection. Place anchor and head inside the first editable paragraph or heading (1 for a first top-level paragraph, 2 inside a leading notice). Omit empty text nodes.
