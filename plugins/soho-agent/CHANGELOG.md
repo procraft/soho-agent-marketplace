@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.12
+
+- Add soho-lesson-management for new academic lesson drafts with formatted text and linked videos. Check the target and read back all blocks through the existing Master tools. No server update is required.
+
 ## 0.2.11
 
 - Add soho-daily for morning plugin updates and evening support reports with a separate sanitized Markdown diagnostics file. No server update is required.

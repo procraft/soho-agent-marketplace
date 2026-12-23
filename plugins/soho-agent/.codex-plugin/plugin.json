@@ -1,6 +1,6 @@
 {
   "name": "soho-agent",
-  "version": "0.2.11",
+  "version": "0.2.12",
   "description": "Portable workflows for authorized SOHO.LMS work.",
   "author": {
     "name": "SOHO.LMS"
