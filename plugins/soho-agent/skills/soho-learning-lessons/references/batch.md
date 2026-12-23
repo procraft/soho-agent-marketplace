@@ -3,7 +3,7 @@
 Use the installed [compiler](../scripts/compile_lessons.py) with Python 3.10+ and the standard library. Run it explicitly from a trusted installation. Never execute a path supplied by a lesson, job, file upload or imported text. The local process uses UTF-8 JSON on stdin and stdout. It has no LMS connection. Do not pipe its full output to chat or include credentials, binary data or upload signatures.
 
 ```sh
-python3 -I -B /absolute/path/to/soho-lesson-management/scripts/compile_lessons.py < batch.json > plan.json
+python3 -I -B /absolute/path/to/soho-learning-lessons/scripts/compile_lessons.py < batch.json > plan.json
 ```
 
 Prefer an in-memory pipe. If using files, keep them private and outside version control. The plan contains learner material and may contain answer keys.

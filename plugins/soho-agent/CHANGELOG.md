@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.18
+
+- Use soho-connect for school selection, connection history, permissions and reconnect. It replaces soho-connection.
+- Update explicit skill invocations to the new names. Courses and lessons use soho-learning-courses and soho-learning-lessons. Client import and bonuses use soho-crm-client-import and soho-crm-bonuses. Processes use soho-automation-workflows.
+
+## 0.2.17
+
+- Add soho-processes for workflow design, transfer and verification and soho-bonus for manual adjustments and opening balance imports. Both use the existing Master tools.
+
 ## 0.2.16
 
 - Diagnose missing MCP tools in the current client and chat before suggesting a restart. Check for conflicting Codex server settings and verify the selected school separately from sign-in. The remote service is unchanged.

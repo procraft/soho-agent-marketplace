@@ -6,7 +6,7 @@ Report the following independently during troubleshooting. Mark anything unobser
 
 1. **Plugin.** Check installation and enablement in this client and profile. A marketplace entry, downloaded package or successful install in a different CLI profile proves neither. Use the official SOHO Agent marketplace only if installation is needed.
 2. **MCP.** Search the current conversation's tools, including deferred tools, for the exact `soho_connect` tool with any host prefix. If missing, inspect the client's MCP servers view for SOHO, enablement, startup errors and tool list. Record the count if shown. A positive count or a skill of the same name does not prove this tool is callable. If the host lists it but this chat cannot discover it, report that distinction.
-3. **Native sign-in.** Check the effective server's authentication state. If sign-in is required, guide the user through [native sign-in](../../soho-connection/references/native-reconnect.md) in this client, then check tool discovery again. Login success alone proves neither tool availability nor school selection.
+3. **Native sign-in.** Check the effective server's authentication state. If sign-in is required, guide the user through [native sign-in](native-reconnect.md) in this client, then check tool discovery again. Login success alone proves neither tool availability nor school selection.
 4. **Conversation.** Once available, call `soho_connect` for status using the reliable sessionId from this chat, or `{}` on first use or after new authorization. Follow [SOHO connect](../SKILL.md) for identity and school selection. Without a result, report the blocker and leave the school unverified. Never infer a permissions problem or test readiness with school operations.
 
 ## When tools are missing

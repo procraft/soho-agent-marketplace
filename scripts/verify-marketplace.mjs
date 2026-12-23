@@ -19,7 +19,7 @@ function atLeastZeroOne(version, patch) {
 }
 export function allowedPublicPath(file) {
   if (typeof file !== 'string' || file.includes('\\') || file.split('/').some((part) => !part || part === '.' || part === '..')) return false;
-  return rootFiles.includes(file) || pluginFiles.some((name) => file === `plugins/soho-agent/${name}`) || /^plugins\/soho-agent\/skills\/[a-z0-9-]+\/(?:[a-zA-Z0-9_.-]+\/)*[a-zA-Z0-9_.-]+\.md$/.test(file) || /^plugins\/soho-agent\/skills\/soho-lesson-management\/scripts\/(?:compile_lessons|evaluate_quiz|upload_file)\.py$/.test(file);
+  return rootFiles.includes(file) || pluginFiles.some((name) => file === `plugins/soho-agent/${name}`) || /^plugins\/soho-agent\/skills\/[a-z0-9-]+\/(?:[a-zA-Z0-9_.-]+\/)*[a-zA-Z0-9_.-]+\.md$/.test(file) || /^plugins\/soho-agent\/skills\/soho-learning-lessons\/scripts\/(?:compile_lessons|evaluate_quiz|upload_file)\.py$/.test(file);
 }
 
 export async function publicFiles(root, { ignoreRefreshLock = false } = {}) {
@@ -54,7 +54,7 @@ export async function publicFiles(root, { ignoreRefreshLock = false } = {}) {
   return result.sort();
 }
 
-export async function verifyMarketplace(root, { ignoreRefreshLock = false } = {}) {
+export async function verifyMarketplace(root, { ignoreRefreshLock = false, upgrading = false } = {}) {
   const actual = await publicFiles(root, { ignoreRefreshLock });
   const markerStat = await lstat(path.join(root, markerName));
   if (!markerStat.isFile() || markerStat.size > 256_000) throw new Error('Invalid marketplace generation marker');
@@ -62,8 +62,15 @@ export async function verifyMarketplace(root, { ignoreRefreshLock = false } = {}
   if (marker.schemaVersion !== 1 || marker.generator !== 'soho-agent-marketplace' || marker.name !== 'soho-agent' || !Array.isArray(marker.files) || marker.files.length > 1_000) throw new Error('Not a managed SOHO marketplace');
   const expected = new Set();
   let size = 0;
+  // Only an upgrade can consume the previous lesson helper paths. Check the original
+  // inventory and file hashes in place before the generator moves the helpers.
+  const legacyLessons = upgrading && /^0\.2\.1[2-7]$/.test(marker.packageVersion);
   for (const entry of marker.files) {
-    if (!entry || !allowedPublicPath(entry.path) || expected.has(entry.path) || !/^[a-f0-9]{64}$/.test(entry.sha256) || !Number.isSafeInteger(entry.bytes) || entry.bytes < 0 || entry.bytes > 2_000_000) throw new Error('Invalid marketplace file inventory');
+    const file = entry?.path;
+    const allowedPath = legacyLessons && typeof file === 'string'
+      ? file.replace(/^plugins\/soho-agent\/skills\/soho-lesson-management\/scripts\//, 'plugins/soho-agent/skills/soho-learning-lessons/scripts/')
+      : file;
+    if (!allowedPublicPath(allowedPath) || expected.has(entry.path) || !/^[a-f0-9]{64}$/.test(entry.sha256) || !Number.isSafeInteger(entry.bytes) || entry.bytes < 0 || entry.bytes > 2_000_000) throw new Error('Invalid marketplace file inventory');
     expected.add(entry.path);
     const stat = await lstat(path.join(root, entry.path));
     if (!stat.isFile() || stat.size !== entry.bytes || (size += stat.size) > 20_000_000) throw new Error(`Marketplace file changed: ${entry.path}`);

@@ -1,13 +1,13 @@
 ---
-name: soho-course-management
+name: soho-learning-courses
 description: Create or extend SOHO.LMS commercial courses, flows and tariff packages, configure installments and access periods, and diagnose automatic enrollment groups (потоковый курс, потоки, пакеты, тарифы, помесячная оплата, рассрочка, сроки обучения, автогруппы, групповой абонемент). Use for course setup and grouping, excluding lesson authoring and manual student enrollment.
 ---
 
-# SOHO course management
+# SOHO learning courses
 
 Use [SOHO GraphQL](../soho-graphql/SKILL.md) for all LMS operations, including connection, live schema discovery, validation, consent and recovery. The field names below guide discovery. Check the authorized schema before use. For advice or a preview, describe the plan without writing.
 
-For lesson content in an existing teaching module, use [SOHO lesson management](../soho-lesson-management/SKILL.md).
+For lesson content in an existing teaching module, use [SOHO learning lessons](../soho-learning-lessons/SKILL.md).
 
 For prices, copying payment plans, monthly payments, deadlines and learning access on existing packages, go directly to [installment plans](references/installments.md).
 
