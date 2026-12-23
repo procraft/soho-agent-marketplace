@@ -35,27 +35,51 @@ def https(value, signed=False):
     return value
 
 
+def unique_object(pairs):
+    result = dict(pairs)
+    require(len(result) == len(pairs))
+    return result
+
+
+def upload_request(instruction, fields, stream):
+    url = https(instruction["uploadUrl"], signed=True)
+    method = instruction.get("method")
+    headers = instruction.get("headers")
+    require(url != instruction["publicUrl"] and method in ("PUT", "POST") and isinstance(headers, dict))
+    # Keep HTTP routing, credentials and message framing out of custom upload headers.
+    blocked = {"host", "authorization", "cookie", "proxy-authorization", "connection",
+               "proxy-connection", "transfer-encoding", "upgrade", "expect", "trailer", "te", "keep-alive"}
+    normalized = {}
+    for name, value in headers.items():
+        require(re.fullmatch(r"[!#$%&'*+.^_`|~0-9A-Za-z-]+", name))
+        key = name.lower()
+        require(key not in blocked and key not in normalized)
+        require(isinstance(value, str) and value.isascii() and value.isprintable())
+        normalized[key] = value
+    require(normalized.get("content-type") == fields["contentType"]
+            and normalized.get("content-length") == str(fields["fileSize"]))
+    return Request(url, method=method, data=stream, headers=headers)
+
+
 def claim(origin, fields, stream, modified):
     require(origin in TRUSTED_ORIGINS)
     client = build_opener(NoRedirect())
     request = Request(origin + "/agent/master/lesson-upload/claim",
-                      data=json.dumps(fields).encode(), headers={"Content-Type": "application/json"})
+                      data=json.dumps({**fields, "instructionVersion": 1}).encode(),
+                      headers={"Content-Type": "application/json"})
     with client.open(request, timeout=60) as response:
         require(response.status == 200 and response.headers.get_content_type() == "application/json")
-        signed = json.loads(response.read(65537))
+        body = response.read(65537)
+        require(len(body) <= 65536)
+        signed = json.loads(body, object_pairs_hook=unique_object)
     uid = signed["uid"]
     require(type(uid) is int and 0 < uid < 2**53)
     for key, source in [("schoolId", "schoolId"), ("name", "fileName"),
                         ("size", "fileSize"), ("mimeType", "contentType")]:
         require(type(signed[key]) is type(fields[source]) and signed[key] == fields[source])
     public = https(signed["publicUrl"])
-    url = https(signed["uploadUrl"], signed=True)
-    require(public != url)
-    # Selectel checks the signed headers. Anonymous reads use the separate public URL.
-    put = Request(url, method="PUT", data=stream, headers={
-        "x-amz-acl": "public-read",
-        "Content-Type": fields["contentType"], "Content-Length": str(fields["fileSize"])})
-    with client.open(put, timeout=300) as response:
+    upload = upload_request(signed, fields, stream)
+    with client.open(upload, timeout=300) as response:
         require(200 <= response.status < 300)
     return {"fileId": uid, "publicUrl": public, "lastModified": modified}
 

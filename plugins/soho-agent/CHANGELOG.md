@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.15
+
+- Upload lesson files using the method and headers supplied by the backend. The local helper requires upload instruction version 1. Update the backend first. The remote MCP service is unchanged.
+
 ## 0.2.14
 
 - Prepare individual lesson uploads with Master write consent and the live lesson-upload.v1 capability. The local helper sends bytes directly to storage. The new offline quiz evaluator returns compact review results.
