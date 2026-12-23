@@ -11,11 +11,11 @@ SOHO Agent connects Codex and local Claude Code sessions to your SOHO.LMS school
 | [soho-daily](plugins/soho-agent/skills/soho-daily/SKILL.md) | Type **SOHO morning** to check for and install plugin updates or **SOHO evening** to get two Markdown files with a daily summary and diagnostics from available chats. |
 | [soho-connect](plugins/soho-agent/skills/soho-connect/SKILL.md) | Selects a school for this chat and shows which staff account the agent uses. Lists your SOHO connections, permissions and expiration dates. Helps you reconnect. |
 | [soho-learning-courses](plugins/soho-agent/skills/soho-learning-courses/SKILL.md) | Sets up courses, cohorts, packages, installments, access periods and automatic group enrollment. |
-| [soho-learning-lessons](plugins/soho-agent/skills/soho-learning-lessons/SKILL.md) | Creates lesson drafts with text, linked videos, attachments, inline images and quizzes. Checks block order and question counts and reports import warnings. |
+| [soho-learning-lessons](plugins/soho-agent/skills/soho-learning-lessons/SKILL.md) | Creates lesson drafts with text, linked videos, attachments, inline images and quizzes. Checks interactive series, group access dates and enrollment limits. Checks block order and question counts and reports import warnings. |
 | [soho-crm-client-import](plugins/soho-agent/skills/soho-crm-client-import/SKILL.md) | Checks client lists for duplicates and conflicting contacts, creates accounts and links students to supervisors. |
 | [soho-crm-bonuses](plugins/soho-agent/skills/soho-crm-bonuses/SKILL.md) | Credits, debits or sets bonus balances, verifies history and helps import opening balances. |
 | [soho-automation-workflows](plugins/soho-agent/skills/soho-automation-workflows/SKILL.md) | Builds and transfers workflows and checks triggers, action links and draft state. |
-| [soho-graphql](plugins/soho-agent/skills/soho-graphql/SKILL.md) | Looks up school data through GraphQL, validates requests and applies authorized changes. |
+| [soho-graphql](plugins/soho-agent/skills/soho-graphql/SKILL.md) | Looks up school data through GraphQL, validates requests and applies authorized changes. On supported servers it checks mutation status after a connection loss. |
 
 ## Quick start
 

@@ -11,11 +11,11 @@ SOHO Agent подключает Codex и локальный Claude Code к ва�
 | [soho-daily](plugins/soho-agent/skills/soho-daily/SKILL.md) | Напишите **SOHO утро**, чтобы проверить и обновить плагин, или **SOHO вечер**, чтобы получить два Markdown-файла со сводкой за день и диагностикой проблем по доступным чатам. |
 | [soho-connect](plugins/soho-agent/skills/soho-connect/SKILL.md) | Помогает выбрать школу, сменить или отключить её в текущем чате. Показывает сотрудника, список подключений, права и сроки действия. |
 | [soho-learning-courses](plugins/soho-agent/skills/soho-learning-courses/SKILL.md) | Настраивает курсы, потоки, пакеты, рассрочки, сроки доступа и автоматическое зачисление в группы. |
-| [soho-learning-lessons](plugins/soho-agent/skills/soho-learning-lessons/SKILL.md) | Создаёт черновики уроков с текстом, видео по ссылке, вложениями, встроенными изображениями и тестами. Проверяет порядок блоков и число вопросов, сообщает о предупреждениях при импорте. |
+| [soho-learning-lessons](plugins/soho-agent/skills/soho-learning-lessons/SKILL.md) | Создаёт черновики уроков с текстом, видео по ссылке, вложениями, встроенными изображениями и тестами. Сверяет расписание серий, даты открытия уроков для групп и ограничения зачисления. Проверяет порядок блоков и число вопросов, сообщает о предупреждениях при импорте. |
 | [soho-crm-client-import](plugins/soho-agent/skills/soho-crm-client-import/SKILL.md) | Проверяет список клиентов на дубли и расхождения в контактах, создаёт аккаунты и связывает учеников с наблюдателями. |
 | [soho-crm-bonuses](plugins/soho-agent/skills/soho-crm-bonuses/SKILL.md) | Начисляет и списывает бонусы, задаёт остаток и проверяет историю изменений. Помогает перенести начальные остатки. |
 | [soho-automation-workflows](plugins/soho-agent/skills/soho-automation-workflows/SKILL.md) | Настраивает и переносит процессы, проверяет условия запуска, связи между действиями и состояние черновика. |
-| [soho-graphql](plugins/soho-agent/skills/soho-graphql/SKILL.md) | Ищет данные школы через GraphQL, проверяет запросы и выполняет разрешённые изменения. |
+| [soho-graphql](plugins/soho-agent/skills/soho-graphql/SKILL.md) | Ищет данные школы через GraphQL, проверяет запросы и выполняет разрешённые изменения. Если сервер поддерживает журнал, помогает проверить результат записи после обрыва связи. |
 
 ## Быстрый старт
 

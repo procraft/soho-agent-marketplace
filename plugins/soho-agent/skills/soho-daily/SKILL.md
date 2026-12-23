@@ -22,7 +22,7 @@ Prepare two Markdown files for the developer. Use the same local YYYY-MM-DD and 
 
 ### SOHO_summary_YYYY-MM-DD_SUFFIX.md
 
-- Record date, timezone, application, client version if known, chat coverage and missing evidence. Use “нет данных” for unknown counts. Count zero only when observed.
+- Record date, timezone, application, client version if known, chat coverage and missing evidence. Separate installed package, active client and server versions. Keep earlier or undated tasks outside today's totals and label them as background. Use “нет данных” for unknown counts. Count zero only when observed.
 - Give totals for distinct schools and tasks, including counts by task status. Use one row per task with school ID, goal, result, verification and gaps. Keep [verification statuses](../soho-graphql/SKILL.md#report-what-was-verified) per action. Count a task with both completed and skipped actions once as partially completed. Flag any unknown outcome separately for reconciliation without counting the task again. For lookups, report whether the requested information was obtained in full, partially or not at all. Separate new, reused, changed, deleted and verified entities. Distinguish existing from newly created links.
 - Count recorded tool calls, errors by code, retries, browser fallbacks and human clarifications. Distinguish outer programs from nested calls and unique documents from invocations. Deduplicate overlapping evidence. Flag estimates or lower bounds.
 - Rank up to three time-consuming or risky issues with references to diagnostic case numbers. Include manual checks, scripts, workarounds, agent mistakes and recurring tasks worth a new skill. Never invent time savings.
@@ -30,7 +30,7 @@ Prepare two Markdown files for the developer. Use the same local YYYY-MM-DD and 
 ### SOHO_diagnostics_YYYY-MM-DD_SUFFIX.md
 
 - For each case give a stable number, timestamp with offset, school and relevant business object IDs, task, skill, tool, expected and actual behavior, sequence, impact, workaround, final verification and remaining uncertainty. Group repeated failures with counts when supported.
-- Include available sanitized GraphQL documents, safe variable shapes, exact safe error excerpts, paths, types, limits, executionOutcome and nonsecret requestId. Compare with a successful variant when available. Never reconstruct missing evidence. Separate observations, hypotheses and proposed improvements to skills, tools or backend.
+- Include available sanitized GraphQL documents, safe variable shapes, exact safe error excerpts, paths, types, limits, executionOutcome and nonsecret requestId. Separate outer trace IDs from backendRequestId, the program call index and any later status check. Compare with a successful variant when available. Never reconstruct missing evidence. Separate observations, hypotheses and proposed improvements to skills, tools or backend.
 - For date issues compare API, UI, intended local date and named zone. For batches identify affected rows, dependencies, completed actions, stopping reason and reconciliation. Never infer an API prohibition from an agent's loop stopping.
 - On a quiet day still provide both files. Distinguish no observed problems from absent history.
 

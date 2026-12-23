@@ -1,5 +1,31 @@
 # Changelog
 
+## 0.2.23
+
+- Simulate exact-label bot reply branches offline with synthetic events. Flag wrong bots, stale parents and ambiguous transitions without sending messages.
+- Preview and apply an interactive lesson block move by ID with lessonMoveContentItem when the server supports it. Check the revision and the saved layout. Stop on older servers without replacing lesson content.
+
+## 0.2.22
+
+- Diagnose lesson deliveries and MAX routing without sending messages or copying templates during inspection.
+- Check quiz placement and preserved SCORM blocks before and after a zone move. Reconcile cross-school transfers separately from new draft imports.
+
+## 0.2.21
+
+- Find the installed lesson upload helper and inspect it offline with --check. Distinguish ordinary files from hosted videos before preparing a transfer.
+- Audit lesson video coverage and quiz grading flags in bounded groups. Keep unresolved matches and interrupted checks separate from verified results.
+
+## 0.2.20
+
+- With master-outcome.v1, check a mutation attempt by UUID after a lost reply using soho_master_graphql_outcome. Read back business effects before continuing. Requires the matching backend and MCP service 0.2.12.
+- Keep the backend request ID for incomplete Master responses and individual Code Mode calls. Check tariff details before resuming.
+- Reuse previously discovered types within a program. Use the optional offline batch journal to detect ambiguous mappings and recover pending steps.
+
+## 0.2.19
+
+- Check interactive series for conflicts before and after date changes. Verify group access schedules and enrollment periods separately.
+- Resume interrupted batches by target and improve schema discovery after validation failures.
+
 ## 0.2.18
 
 - Use soho-connect for school selection, connection history, permissions and reconnect. It replaces soho-connection.

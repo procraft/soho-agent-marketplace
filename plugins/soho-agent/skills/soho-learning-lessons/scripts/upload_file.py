@@ -22,6 +22,9 @@ class NoRedirect(HTTPRedirectHandler):
         return None
 
 
+MAX_FILE_BYTES = 100 * 1024 * 1024
+
+
 def require(condition):
     if not condition:
         raise ValueError("Invalid upload")
@@ -89,7 +92,7 @@ def run(data):
     require(origin in TRUSTED_ORIGINS)
     fields = {k: data[k] for k in ("schoolId", "fileName", "fileSize", "contentType")}
     require(type(fields["schoolId"]) is int and fields["schoolId"] > 0
-            and type(fields["fileSize"]) is int and 0 < fields["fileSize"] <= 104857600)
+            and type(fields["fileSize"]) is int and 0 < fields["fileSize"] <= MAX_FILE_BYTES)
     path = Path(data["path"])
     require(path.is_absolute() and path.parent.name == "source-files" and not path.parent.is_symlink()
             and re.fullmatch("[a-f0-9]{64}", path.name) and path.is_file())
@@ -128,7 +131,14 @@ def run(data):
 
 if __name__ == "__main__":
     try:
-        print(json.dumps(run(json.load(sys.stdin))))
+        if sys.argv[1:] == ["--check"]:
+            print(json.dumps({"helper": "lesson-upload.v1", "instructionVersion": 1,
+                              "supportedHost": os.name == "posix" and sys.version_info >= (3, 10),
+                              "maxFileBytes": MAX_FILE_BYTES, "createsHostedVideo": False}))
+        elif len(sys.argv) == 1:
+            print(json.dumps(run(json.load(sys.stdin))))
+        else:
+            sys.exit("Use --check for offline inspection or pass one JSON request on stdin.")
     except Exception:
         # Transport errors can contain the signed storage URL.
         sys.exit("Upload incomplete. Reconcile the file before preparing a new attempt.")

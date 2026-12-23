@@ -1,9 +1,15 @@
 ---
 name: soho-learning-lessons
-description: Create, fill and verify new SOHO.LMS AcademicLesson drafts in existing teaching modules from supplied text, linked videos, quizzes, attachments, inline images or a v4 lesson manifest (создать черновик урока, перенести уроки, импортировать тест, квиз, текст, изображения и вложения в модуль дисциплины). Resume a known draft from the same operation.
+description: Create, fill and verify new SOHO.LMS AcademicLesson drafts in existing teaching modules from supplied text, linked videos, quizzes, attachments, inline images or a v4 lesson manifest (создать черновик урока, перенести уроки, импортировать тест, квиз, текст, изображения и вложения в модуль дисциплины). Check SOHO SCORM blocks and block moves between lesson zones (перенос блока между зонами урока, квиз в домашнее задание). Resume a known draft from the same operation. Audit hosted video coverage, match local originals and check quiz grading (уроки без видео, загрузка видео, перевод баллов в оценки). Plan and verify interactive series, group access dates and enrollment limits (расписание занятий, серии, открытие уроков по подгруппам, зачисление в периоде обучения).
 ---
 
 # SOHO learning lessons
+
+For SOHO SCORM blocks, cross-school copies or moves between lesson zones start with [lesson placement](references/placement.md). Skip the new draft workflow for existing targets.
+
+For existing lessons, use [video audit and matching](references/video-audit.md) or [quiz grading checks](references/grading.md). For document and inline image transfers, [locate the installed helper](references/files.md#find-the-helper). None of these requests calls for a new draft.
+
+For scheduling, go directly to [lesson schedules](references/schedules.md). The draft creation instructions below apply only to content imports.
 
 Use [SOHO GraphQL](../soho-graphql/SKILL.md) for connection, live discovery, validation, execution and recovery. For several lessons follow [batch execution](../soho-graphql/references/batches.md) in source order, one active lesson at a time. The caller owns its local queue. There is no remote import job.
 

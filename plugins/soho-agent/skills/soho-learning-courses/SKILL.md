@@ -15,6 +15,8 @@ For prices, copying payment plans, monthly payments, deadlines and learning acce
 
 Identify the commercial product, intended flows and packages. Resolve missing prices and dates before writing. A teaching template (AcademicDiscipline) alone has no commercial packages. Resolve the intended school and course before changing an existing one.
 
+For spreadsheet setup, map stable row keys to products, disciplines, groups and teachers separately. Confirm ambiguous aliases before merging or splitting products. Keep multiple subgroup assignments when confirmed. A missing teacher is a separate decision from the schedule. For lesson dates use [schedules](../soho-learning-lessons/references/schedules.md).
+
 Set `courseCreate.input.request.courseTariffs.groupsAbsent` explicitly. The Master wizard constrains combinations that GraphQL validation alone can accept.
 
 | Product | groupsAbsent | Expected behavior |
@@ -34,6 +36,10 @@ Never offer a shared package group for an ordinary course. If the request or a p
 4. To add a requested scheduled flow to an existing multiple-flow course, use `flowCreate.input.request` with course ID, name and dates. It inherits the course's flow mode and pairs with matching tariffs. It starts off sale and prices can default to free without a template. Check the resulting prices and pairings before continuing.
 5. Use `courseTariffSave` with numeric `input.courseId` and the complete `patch`. Omit `input.id` for creation. Supply the existing tariff ID only for an intended update and preserve unrelated settings. Set `patch.flowBehaviour` to the target flow kind. The LMS pairs the package with **all** matching flows. Omitting a flow from `patch.courseTariffFlows` can leave a default free price. Resolve missing prices or unintended scope before writing.
 6. Perform dependent writes sequentially. Stop on partial failure or unknown outcome and reconcile under the GraphQL recovery rules. No blind retries, cleanup, publication or enrollment.
+
+## Reconcile a lost tariff response
+
+Before saving, record the course UID, known tariff UIDs including archived ones and expected changes by flow. On an unknown result stop dependent work. Read the original course with `tariffs(withArchived: true)` where available. For an update match the exact tariff UID. For a create compare against the pre-write set and inspect every new candidate, including its parent course, archive state, flow behavior, prices, payment terms and group pairings. A matching name alone is insufficient. Report verified state separately from proof of who created it. If no match, several candidates or a partial match remain, follow [recovery](../soho-graphql/references/master-api.md#outcomes-and-recovery). Never send another ID-less save automatically.
 
 ## Verify the actual groups
 
