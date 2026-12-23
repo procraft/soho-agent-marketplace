@@ -50,7 +50,7 @@ Opening a link, denial or expiry proves no binding change. Do not perform school
 
 ## School permissions and write consent
 
-For ordinary connect/switch and replacement links, require both master-query.v1 and master-consent.v1 in the latest soho_connect result. Pass accessProfile:MASTER and requiredWriteAccess:false explicitly every time to request Query with optional Mutation consent in the browser. Omit both selectors for show and disconnect. Only MASTER is available. Existing grants for other profiles cannot be upgraded automatically. Pass requiredWriteAccess:true only when the requested task requires Mutation. Requesting write does not grant it. Queries can cause changes even without Mutation access.
+For ordinary connect/switch and replacement links, require both master-query.v1 and master-consent.v1 in the latest soho_connect result. Pass accessProfile:MASTER and requiredWriteAccess:false explicitly every time to request Query with optional Mutation consent in the browser. Omit both selectors for show and disconnect. Only MASTER is available. Existing grants for other profiles cannot be upgraded automatically. Pass requiredWriteAccess:true when the requested task requires Mutation or lesson upload authorization. Requesting write does not grant it. Queries can cause changes even without Mutation access.
 
 If either capability is unavailable or the call returns UNSUPPORTED_CAPABILITY, stop the ordinary connection, explain that an update is needed and do not offer an alternative link. Existing connection status and disconnect remain available. Never silently substitute limited access or mandatory write for requested school-wide reading. Native OAuth remains soho.connections.manage.
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.14
+
+- Prepare individual lesson uploads with Master write consent and the live lesson-upload.v1 capability. The local helper sends bytes directly to storage. The new offline quiz evaluator returns compact review results.
+
 ## 0.2.13
 
 - Compile batches of up to 32 complete v4 lesson manifests locally with the packaged Python helper. The host can inspect counts without copying source material or generated plans into chat. Writes still use the authorized Master tools one step at a time.

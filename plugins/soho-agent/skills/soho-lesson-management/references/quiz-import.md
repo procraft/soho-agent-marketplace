@@ -97,3 +97,7 @@ query CheckLessonQuizzes($id: ID!) {
 - Only after a match record the verified step and its quiz identifiers, count and review summary. On resume compare the current draft with the verified prefix. For verify-only reconcile the dispatched step using its original response and fresh read-back. If either is missing or ambiguous, stop and report the incomplete draft. Never resend, substitute a new UUID, change schools or switch to another writer.
 
 Examples: Quiz → Video → Quiz starts with null, appends the video once and anchors the final quiz to the video. Two adjacent quizzes use the first quiz's UUID for the second. A saved quiz with one fewer question or a teacher's intervening edit stops the plan even when the last mutation returned success.
+
+## Local review
+
+For automated transfers, run the installed [quiz evaluator](../scripts/evaluate_quiz.py) with Python 3.10+ and isolated mode. Pass JSON with response, lessonUid and contentItemId via stdin. Keep the raw response local. Check outcome, reviewLevel, questionCount and warningCodes before continuing. Evaluation does not replace read-back.

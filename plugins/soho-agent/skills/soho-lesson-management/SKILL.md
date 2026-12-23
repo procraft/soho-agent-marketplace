@@ -34,4 +34,4 @@ After an unknown outcome stop the batch and reconcile before considering further
 - “Перенеси объяснение, затем видео, затем вывод” → one draft with Text, Video, Text in that order. Verify all three.
 - “Создай урок только с видео” → one linked Video, no invented introduction. Two distinct source keys with equal titles still get separate drafts.
 - A resumed draft contains an extra teacher note → report the conflict and leave all blocks untouched.
-- Attachments and inline images are supported only when a trusted local pre-processing step has already uploaded each source file and returned a permanent public `https://` URL. The MCP call receives metadata and URLs only. Never send bytes, signed URLs, cookies or JWTs through MCP, and never ask MCP to fetch a local or arbitrary URL.
+- Attachments and inline images are supported only when the [local upload helper](references/files.md) or another trusted uploader has already uploaded each source file and returned a permanent public `https://` URL. The MCP call receives metadata and URLs only. Never send bytes, signed URLs, cookies or JWTs through MCP, and never ask MCP to fetch a local or arbitrary URL.

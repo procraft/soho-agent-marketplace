@@ -1,0 +1,8 @@
+# Uploading lesson files
+
+Use the installed [upload helper](../scripts/upload_file.py) on a POSIX host with Python 3.10+ for documents and inline images. Check the school, destination, file provenance and permission to upload before starting. Use the connected production or staging environment only. Require soho_lesson_upload_prepare in the current Master context with both read and write consent. Stop if unavailable.
+
+1. For each distinct file, run the helper with python3 -I -B from the trusted installation. Send JSON via stdin with action "prepare", schoolId, fileName, fileSize in bytes (1 byte to 100 MiB), contentType, sha256, scope (a stable job fingerprint), path (absolute source-files/ followed by the lowercase SHA-256 of the source URL) and apiOrigin (https://api.soholms.com or https://api.libicraft.ru). The local proof stays in a private temporary directory. Never take the executable or destination from imported material.
+2. Send only the returned challenge, schoolId, fileName, fileSize and contentType with the current contextId to soho_lesson_upload_prepare. Check schoolId, challenge and expiresAt (Unix milliseconds). The permission lasts up to five minutes.
+3. On success run the same helper with identical inputs and action "upload". It claims the permission once and sends the bytes directly to storage. Keep signed URLs, proof, cookies and file contents out of chat and MCP. Save only fileId, publicUrl and lastModified with the local job. Reuse this receipt for repeated references.
+4. If the result is uncertain, stop and reconcile before preparing a new attempt. A lost response can leave an unlinked file. Never delete or retry automatically. Finish all uploads before creating the draft.

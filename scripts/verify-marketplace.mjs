@@ -19,7 +19,7 @@ function atLeastZeroOne(version, patch) {
 }
 export function allowedPublicPath(file) {
   if (typeof file !== 'string' || file.includes('\\') || file.split('/').some((part) => !part || part === '.' || part === '..')) return false;
-  return rootFiles.includes(file) || pluginFiles.some((name) => file === `plugins/soho-agent/${name}`) || /^plugins\/soho-agent\/skills\/[a-z0-9-]+\/(?:[a-zA-Z0-9_.-]+\/)*[a-zA-Z0-9_.-]+\.md$/.test(file) || file === 'plugins/soho-agent/skills/soho-lesson-management/scripts/compile_lessons.py';
+  return rootFiles.includes(file) || pluginFiles.some((name) => file === `plugins/soho-agent/${name}`) || /^plugins\/soho-agent\/skills\/[a-z0-9-]+\/(?:[a-zA-Z0-9_.-]+\/)*[a-zA-Z0-9_.-]+\.md$/.test(file) || /^plugins\/soho-agent\/skills\/soho-lesson-management\/scripts\/(?:compile_lessons|evaluate_quiz|upload_file)\.py$/.test(file);
 }
 
 export async function publicFiles(root, { ignoreRefreshLock = false } = {}) {

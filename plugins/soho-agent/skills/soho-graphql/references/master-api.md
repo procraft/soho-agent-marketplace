@@ -54,4 +54,4 @@ HTTP200 is insufficient. BOTH Master data channels report extensions.executionOu
 
 No automatic retry of Query OR Mutation after unknown, auth refresh, schema refresh or transport failure. Request ID is correlation, not an idempotency receipt. Preserve minimal nonsecret intent, target IDs, hash, request ID and necessary document/variables in a user-approved safe checkpoint. Reconcile with the smallest suitable check in the original school, acknowledging that readback itself may have native effects. Ambiguous recovery requires a new explicit decision with possible duplicate/partial-effect consequences. Partial data cannot support replacing writes.
 
-Binary upload is not provided. A file row/URL or content update alone does not establish uploaded bytes, processing, editor compatibility or a finished course transfer.
+For lesson files use the separate [upload workflow](../../soho-lesson-management/references/files.md). A file row/URL or content update alone does not establish uploaded bytes, processing, editor compatibility or a finished course transfer.
