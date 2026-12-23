@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "package": {
     "name": "soho-agent",
-    "version": "0.2.15",
+    "version": "0.2.16",
     "status": "local",
     "releaseUrl": null,
     "changelogUrl": null,

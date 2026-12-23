@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.16
+
+- Diagnose missing MCP tools in the current client and chat before suggesting a restart. Check for conflicting Codex server settings and verify the selected school separately from sign-in. The remote service is unchanged.
+
 ## 0.2.15
 
 - Upload lesson files using the method and headers supplied by the backend. The local helper requires upload instruction version 1. Update the backend first. The remote MCP service is unchanged.

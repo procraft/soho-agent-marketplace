@@ -21,8 +21,12 @@ SOHO Agent connects Codex and local Claude Code sessions to your SOHO.LMS school
 Paste this request into your chat.
 
 ```text
+Identify my current client first. Use only this client. Do not install another one.
 Help me install SOHO Agent from
 https://github.com/procraft/soho-agent-marketplace.git
+Look for the soho_connect tool in this chat, including deferred tools. If missing,
+check the existing soho MCP server, its tools and sign-in. Do not add a duplicate
+or repeat restart advice.
 Ask whether I’m connecting from the school dashboard or Admin.
 For Admin, use support mode. After sign-in, use soho-connect
 to check the selected school and staff account. Don’t change any data.
