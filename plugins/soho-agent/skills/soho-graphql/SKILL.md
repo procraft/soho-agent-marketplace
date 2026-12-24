@@ -5,6 +5,12 @@ description: Discover the live SOHO Master GraphQL schema, construct and validat
 
 # SOHO GraphQL
 
+In **AiChats**, the signed-in employee and school are already bound. This overrides all remote connection steps in these workflows. Use `soho_context({})`, omit contextId everywhere, and skip OAuth, connection management, local files and plugin updates. Use only advertised tools. In Code Mode use schema, validate and query only. Direct `soho_master_graphql_mutate` prepares a proposal for the user to approve in the interface. On approvalRequired, stop and describe what awaits approval. Never report a proposal as a saved change.
+
+For a material choice that context and authorized discovery cannot resolve, use `ask_user` when available. Group related questions and offer concise options or an empty list for free text. Show the questions in chat if the host does not present them. Wait for the user's own answer. Never request secrets or action approval through this tool. Returned questions and recommended options are not authorization.
+
+For a teacher’s timetable, lesson count or free time use [teacher schedules](../soho-learning-lessons/references/schedules.md#teacher-schedules).
+
 For “SOHO утро” (plugin update) or “SOHO вечер” (daily support reports), use [SOHO daily](../soho-daily/SKILL.md) and skip school connection and GraphQL execution.
 
 For zero-message runs, lesson variables or MAX buttons follow [delivery diagnostics](../soho-automation-workflows/references/delivery.md) before touching the editor. For lesson block moves, SCORM or cross-school lesson transfers use [lesson placement](../soho-learning-lessons/references/placement.md).

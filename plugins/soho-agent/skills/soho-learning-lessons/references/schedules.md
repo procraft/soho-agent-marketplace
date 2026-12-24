@@ -2,6 +2,12 @@
 
 Use [SOHO GraphQL](../../soho-graphql/SKILL.md) for connection, authorization, live schema discovery, validation and recovery. Follow [batch execution](../../soho-graphql/references/batches.md) for multiple targets. Identify which outcome the user wants before choosing a mutation. Changing when a group can open a lesson does not move a live class.
 
+## Teacher schedules
+
+- For “Do I teach this week?” use the current employee's numeric ID unless the conversation specifies another teacher. Use the school timezone, the supplied current date and the local Monday through Sunday. For “a week from 24 December” use seven local dates starting on the 24th. Infer the year from context when clear and state the actual range in the answer.
+- Discover and validate `viewer.interactiveLessons(startsFrom: $from, startsTo: $to, teacherIds: $ids, withScopedLessons: true) { items { id startsAt finishesAt } }`. Supply String bounds covering the first through last local instant, inclusive by lesson start, and a list of Int teacher IDs. This filter selects the Teacher role. Count unique lesson IDs across groups, teachers and overlapping ranges. Two classes at the same time with different IDs remain two classes. Distinguish no matching lessons from incomplete access.
+- For free slots, inspect `Teacher.busyTimes(timeFrom:, timeTo:)`, the teacher's nullable `master { isWorkingSchedule periodSchedule { ... } }` and actual lesson intervals. Check availability rules, exceptions and overlaps including classes starting before the requested period. Master has no `viewer.workSchedule`. Missing hours or incomplete coverage do not establish free time. Report the limits of what was checked.
+
 ## Prepare a comparison
 
 - Resolve the school timezone and the source timezone independently of the operator's clock. Expand weekly dates in local calendar time with explicit first and last dates, holidays and exceptions. Compare instants and show the intended local dates. Resolve ambiguous times or end conditions before writing.

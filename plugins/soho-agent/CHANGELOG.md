@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.26
+
+- Prepare structured clarification questions with ask_user. The host can present choices or show them as text.
+- Use the same Master discovery, validation and queries in AiChats and the remote plugin. AiChats uses the signed-in employee and prepares changes for separate approval. Count scheduled lessons once per lesson ID.
+
 ## 0.2.25
 
 - Upload a prepared MP4 directly to the school's video provider with a lesson-specific authorization when the backend supports it. Verify the hosted video before linking it. Ordinary file upload limits stay unchanged.

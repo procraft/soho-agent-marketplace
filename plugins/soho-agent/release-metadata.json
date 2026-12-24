@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "package": {
     "name": "soho-agent",
-    "version": "0.2.25",
+    "version": "0.2.26",
     "status": "local",
     "releaseUrl": null,
     "changelogUrl": null,
@@ -10,7 +10,7 @@
     "toolContractRange": ">=1.0.0 <2.0.0"
   },
   "server": {
-    "version": "0.2.14",
+    "version": "0.2.15",
     "toolContractRange": ">=1.0.0 <2.0.0"
   },
   "toolContract": {

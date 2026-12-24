@@ -136,5 +136,3 @@ export function validatePortableManifest(manifest) {
 export async function cli(fn) {
   try { await fn(); } catch (error) { console.error(error.message); process.exitCode = 1; }
 }
-
-export const embeddedInstruction = 'soho-graphql/references/embedded-schedule.md';
