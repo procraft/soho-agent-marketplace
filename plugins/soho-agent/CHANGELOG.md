@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.27
+
+- Share the current Markdown skills and their references with AiChats through a versioned internal catalog. Tool execution and permissions stay with the existing services.
+
 ## 0.2.26
 
 - Prepare structured clarification questions with ask_user. The host can present choices or show them as text.
