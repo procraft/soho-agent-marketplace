@@ -2,12 +2,12 @@
   "schemaVersion": 1,
   "generator": "soho-agent-marketplace",
   "name": "soho-agent",
-  "packageVersion": "0.2.24",
+  "packageVersion": "0.2.25",
   "endpoint": "https://api.soholms.com/mcp",
   "source": {
-    "commit": "b5ea976e03d25b69e95e1f39eb8c2c46acdca152",
+    "commit": "4d204f01c6d06264f2af5d79d01c2a4a25bc228b",
     "releaseTag": null,
-    "exportSha256": "432992b117e5a0ebf5ee5c2ec690cd8a53419340d760330b67a5a7e1080ae8a9"
+    "exportSha256": "8894b89094dd4edd3bce14f10c60d3cc4990da9c02baba85958dd5ca616259ce"
   },
   "files": [
     {
@@ -18,7 +18,7 @@
     {
       "path": ".claude-plugin/marketplace.json",
       "bytes": 372,
-      "sha256": "e0e7e5da6334d30008e3c3820012220d3d384e8f8225cb6ebec4d9db6f301597"
+      "sha256": "06df1afa5feb8c5e37aa669831f0636192be4c3f41fcdfc389510b0037125d2b"
     },
     {
       "path": ".gitignore",
@@ -38,12 +38,12 @@
     {
       "path": "plugins/soho-agent/.claude-plugin/plugin.json",
       "bytes": 198,
-      "sha256": "52005d50137e6d8bd4ecb8d8d2d304679eda79ec1f718ac77a8a0c12d0b5c0e2"
+      "sha256": "158a114ddf32aa27ae268b36efffc138f6570f2f6145f29a23d2832cc09e203b"
     },
     {
       "path": "plugins/soho-agent/.codex-plugin/plugin.json",
       "bytes": 217,
-      "sha256": "69140180347f62f4a0a76052b2c885729ee48c510da471ee368b54f5780a765d"
+      "sha256": "aae4a83a2d468d7c5c406433180999700267055afc67802f7534092593a0bc0c"
     },
     {
       "path": "plugins/soho-agent/.mcp.json",
@@ -52,8 +52,8 @@
     },
     {
       "path": "plugins/soho-agent/CHANGELOG.md",
-      "bytes": 14826,
-      "sha256": "f8cc9958c8f8837918399e3836fa9d4c2d112160f8c372dd11e697385cc8485b"
+      "bytes": 15056,
+      "sha256": "4e49051738cf68577285069105fa01a993c3b0277e3eb5794f6aa9f88b898730"
     },
     {
       "path": "plugins/soho-agent/mcp-claude.json",
@@ -62,13 +62,13 @@
     },
     {
       "path": "plugins/soho-agent/README.md",
-      "bytes": 2645,
-      "sha256": "85598da950c57a44f99d80c11c8326a8b22e36cbd2d3d3b1def5b4c7daaee4f1"
+      "bytes": 2718,
+      "sha256": "d013171acfe4a04fa5b0f48034fc95999c3ee4c88b34fc73abddf1c7f3933414"
     },
     {
       "path": "plugins/soho-agent/release-metadata.json",
       "bytes": 382,
-      "sha256": "0aa636559602d1f149b7447122b79f5f90aca149f52864a06734a787f0c1e65a"
+      "sha256": "7c89d8751d26ce8a13252927570a4dbc713cf54f81720881d6f9e3e34ecad584"
     },
     {
       "path": "plugins/soho-agent/scripts/distribution-lib.mjs",
@@ -192,18 +192,18 @@
     },
     {
       "path": "plugins/soho-agent/skills/soho-learning-lessons/references/batch.md",
-      "bytes": 2892,
-      "sha256": "09526d47316308e75fc48b3f50fe419c3207948b12e10ed4c6441c44e3ce09e7"
+      "bytes": 3336,
+      "sha256": "6771f2f9029f68fa495be1e5dc80d44e7f2f8c82b7158d07610dea57f9925593"
     },
     {
       "path": "plugins/soho-agent/skills/soho-learning-lessons/references/content.md",
-      "bytes": 4925,
-      "sha256": "887483969f3aa02965013c5af94c55c08c282ac9731b1bcc1aa5df08590ee6e3"
+      "bytes": 5095,
+      "sha256": "827a43067cf5845699a312ce2fe8ce65a8af6ab9df976d6663e85a747c00ff86"
     },
     {
       "path": "plugins/soho-agent/skills/soho-learning-lessons/references/files.md",
-      "bytes": 3091,
-      "sha256": "74ace33a1db86fa4725fe0749c03b140e33e065151a47031f7b5af20ed67b49e"
+      "bytes": 3102,
+      "sha256": "0824d90763ad3120aec27bf3d9392d9ec86d8ef74b3f71a7cf949d104d796cdc"
     },
     {
       "path": "plugins/soho-agent/skills/soho-learning-lessons/references/grading.md",
@@ -212,8 +212,8 @@
     },
     {
       "path": "plugins/soho-agent/skills/soho-learning-lessons/references/operations.md",
-      "bytes": 5222,
-      "sha256": "da99b3485ae37496653fa38424310f2f83742c3acde5138f6c5b030863923f84"
+      "bytes": 5249,
+      "sha256": "4d819a2d3bddd798183191a19cbe6ac92425c7b02d0af0cec1d455f2697f09db"
     },
     {
       "path": "plugins/soho-agent/skills/soho-learning-lessons/references/placement.md",
@@ -232,13 +232,13 @@
     },
     {
       "path": "plugins/soho-agent/skills/soho-learning-lessons/references/video-audit.md",
-      "bytes": 4445,
-      "sha256": "bc943094f4299d9a7666cdf9bdc702984fd0b7011a1c5d34421a6661b9d5d5b6"
+      "bytes": 8115,
+      "sha256": "7752507699ce0ed7aa510bf41292a25c18a988d94f5add588c73fe645954dd34"
     },
     {
       "path": "plugins/soho-agent/skills/soho-learning-lessons/scripts/compile_lessons.py",
-      "bytes": 15238,
-      "sha256": "86f7305e74444fe6f4dd4a1e37adcecd2c5ca54a35e5b47ef2fe65a25ae3391d"
+      "bytes": 15771,
+      "sha256": "790f8c2681f7a11e2fe809241d6028e684c91a365d0deb16cdf6233743913d04"
     },
     {
       "path": "plugins/soho-agent/skills/soho-learning-lessons/scripts/evaluate_quiz.py",
@@ -252,13 +252,18 @@
     },
     {
       "path": "plugins/soho-agent/skills/soho-learning-lessons/scripts/upload_file.py",
-      "bytes": 6499,
-      "sha256": "8b2a563eb2cd9fd9e3f7bdac82b78e149a3c6de08658197f658f7165033171a1"
+      "bytes": 6997,
+      "sha256": "5c7d49f8ea2b7cf2c1e832bba28581a14bf28843b518f5a77b35276b79afdbfd"
+    },
+    {
+      "path": "plugins/soho-agent/skills/soho-learning-lessons/scripts/upload_video.py",
+      "bytes": 13513,
+      "sha256": "83e6db5af29fac525668c8a462d48b56dc6884a72dd43020986b56f324c2a1b9"
     },
     {
       "path": "plugins/soho-agent/skills/soho-learning-lessons/SKILL.md",
-      "bytes": 6782,
-      "sha256": "a44cf8f5d55c2f73ec3567d7366070e1df51cec20e8536600c67f28ecc0046df"
+      "bytes": 7131,
+      "sha256": "fa1b8bedb8f442be92cb8c8c1456ceae80cf7ae852008b42cf508c598f012a9a"
     },
     {
       "path": "README.en.md",
@@ -277,8 +282,8 @@
     },
     {
       "path": "scripts/verify-marketplace.mjs",
-      "bytes": 10406,
-      "sha256": "92303150162b6520885bbc02c349c187d0190539241b35414eebab01f0c90921"
+      "bytes": 10419,
+      "sha256": "bad32289cfb5ddf0e09911ab0c08ddd437b06577732811e00f749d2af850dd39"
     }
   ]
 }

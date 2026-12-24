@@ -13,7 +13,28 @@ Use [SOHO GraphQL](../../soho-graphql/SKILL.md) and [batch execution](../../soho
 
 The [ordinary upload helper](files.md#find-the-helper) issues a file receipt. **No file size qualifies it to create a hosted video.** Its 100 MiB limit is unrelated to the school's video hosting limits. Never substitute fileId for videoId, request provider credentials through GraphQL, expose signed URLs or split, compress or publish originals to bypass a limit.
 
-Use an existing authorized school-library video when the exact original is already hosted. Otherwise the supported transfer is through the school's native Master video uploader. It selects the school's provider, transfers the original and completes processing. The current plugin has no native video transfer helper. Report that specific boundary before attempting a write. If the user needs to upload in Master, identify only the missing files and their destinations. Resume by resolving the resulting video IDs in the correct school. Never infer upload success from a draft video record.
+Use an existing authorized school-library video when the exact original is already hosted. Otherwise follow the native transfer below. If unavailable, identify the missing originals and use the native Master video uploader with the user's authorization. Resolve the resulting video IDs in the correct school before continuing.
+
+## Native transfer
+
+Before any create, check the installed [video helper](../scripts/upload_video.py) with Python 3.10+ and `-I -B scripts/upload_video.py --check` from the lesson skill directory. Require supportedHost, lesson-video-upload.v1, instructionVersion 1, an authorized local MP4, space for a private snapshot of that file, and a private Windows user profile or POSIX home. Discover soho_lesson_video_upload_prepare in the current Master context with both scopes. Validate completeUploadLearningVideo and the ability to read LearningVideo status before starting. Never request draft credentials through MCP. Keep helper state outside shared folders, logs and support archives.
+
+1. For a new lesson, checkpoint the verified empty draft UID first. For an existing lesson verify access, placement and identity. Use the same context and one active transfer. Retain the local file through completion.
+2. Run the helper without arguments via UTF-8 JSON stdin. Set action to prepare. Include the connected apiOrigin (https://api.soholms.com or https://api.libicraft.ru), numeric schoolId and lessonId, videoAssetId (v- plus 24 lowercase hex characters), absolute path ending in videos/<videoAssetId>.mp4, fileName ending in .mp4, contentType video/mp4, fileSize in bytes, lowercase file sha256, positive durationSec and quality (integer frame height). The helper reads and verifies the file. Send only its resulting challenge, schoolId, lessonId, fileName, fileSize and contentType plus current contextId to soho_lesson_video_upload_prepare. Require matching challenge and IDs and check expiresAt in Unix milliseconds.
+3. Within five minutes run the same helper with identical inputs and action upload. The one-time claim creates the video draft and returns transfer instructions directly to the helper. Bytes stream to the native provider. Save the safe Uploaded receipt with the caller. Match schoolId, lessonId, videoAssetId, sha256 and videoId. Never expose the local verifier, upload URL, provider token or binary data.
+4. Checkpoint dispatch of the following mutation with variables containing only the helper's input field. Validate against the live schema as for other [Master operations](operations.md).
+
+```graphql
+mutation CompleteLessonVideo($input: CompleteUploadLearningVideoInput!) {
+  completeUploadLearningVideo(input: $input) { learningVideo { uid orgId status } }
+}
+```
+
+5. Verify the returned uid equals the receipt videoId and orgId equals the verified schoolId. Use bounded status reads for processing videos, requesting uid, orgId and status on each read and checking both IDs. Require Ready before writing the block. Stop on Failed, a missing video or an exhausted wait budget. Check the saved block UID, nested video UID and status independently from playback.
+
+## Recover a transfer
+
+Recheck the binding, lesson and file before continuing. Use action status with the same inputs for local inspection. Prepared only means the proof exists. Expired means the local proof expired before dispatch, including during the file snapshot. ClaimRejected means the server confirmed this request did not create a draft. In either case reconcile the lesson, address the rejection or rate limit, then explicitly prepare and authorize a fresh challenge. Never repeat the old claim. ClaimPending may already have created a draft, even after the proof expires. Do not replay or prepare another challenge. For Transferring, reconcile the returned videoId. Only if resumable is true and the same transfer is still authorized, explicitly choose resume to check the TUS offset and continue the existing resource. An interrupted PUT or multipart POST requires provider reconciliation. Uploaded recovers the receipt, never authorizes repeating a dispatched completion. Use [tracked recovery](../../soho-graphql/references/master-api.md#tracked-mutations) on unknown completion. Never create another draft to repair placement.
 
 ## Prepend a verified library video
 

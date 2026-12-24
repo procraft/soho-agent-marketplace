@@ -21,7 +21,7 @@ export function allowedPublicPath(file) {
   if (typeof file !== 'string' || file.includes('\\') || file.split('/').some((part) => !part || part === '.' || part === '..')) return false;
   if (file === 'plugins/soho-agent/skills/soho-graphql/scripts/checkpoint.py') return true;
   if (file === 'plugins/soho-agent/skills/soho-automation-workflows/scripts/simulate_replies.py') return true;
-  return rootFiles.includes(file) || pluginFiles.some((name) => file === `plugins/soho-agent/${name}`) || /^plugins\/soho-agent\/skills\/[a-z0-9-]+\/(?:[a-zA-Z0-9_.-]+\/)*[a-zA-Z0-9_.-]+\.md$/.test(file) || /^plugins\/soho-agent\/skills\/soho-learning-lessons\/scripts\/(?:compile_lessons|evaluate_quiz|upload_file|quiz_move)\.py$/.test(file);
+  return rootFiles.includes(file) || pluginFiles.some((name) => file === `plugins/soho-agent/${name}`) || /^plugins\/soho-agent\/skills\/[a-z0-9-]+\/(?:[a-zA-Z0-9_.-]+\/)*[a-zA-Z0-9_.-]+\.md$/.test(file) || /^plugins\/soho-agent\/skills\/soho-learning-lessons\/scripts\/(?:compile_lessons|evaluate_quiz|upload_file|upload_video|quiz_move)\.py$/.test(file);
 }
 
 export async function publicFiles(root, { ignoreRefreshLock = false } = {}) {

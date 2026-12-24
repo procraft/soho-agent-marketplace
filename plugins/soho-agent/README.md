@@ -1,4 +1,4 @@
-# SOHO Agent 0.2.24
+# SOHO Agent 0.2.25
 
 Generated client skills and remote MCP configuration. This local artifact does not publish, deploy or install anything.
 
@@ -14,7 +14,7 @@ Use soho_execute for bounded TypeScript programs with the same Master GraphQL pe
 
 ## Connection controls
 
-Reconnect the school if existing consent lacks Master access. Explicit revision-checked soho-connect selection reuses sufficient consent, while disconnect clears only that conversation binding. Grant revocation is separate and can affect chats sharing a grant. Skills cannot clear host history or launch host OAuth. Lesson file uploads require both Master scopes, lesson-upload.v1 and the local lesson helper.
+Reconnect the school if existing consent lacks Master access. Explicit revision-checked soho-connect selection reuses sufficient consent, while disconnect clears only that conversation binding. Grant revocation is separate and can affect chats sharing a grant. Skills cannot clear host history or launch host OAuth. Lesson file uploads require both Master scopes, lesson-upload.v1 and the local lesson helper. Hosted video requires lesson-video-upload.v1 and the local video helper.
 
 See [changes](CHANGELOG.md), [version metadata](release-metadata.json), and skills: [soho-automation-workflows](skills/soho-automation-workflows/SKILL.md), [soho-connect](skills/soho-connect/SKILL.md), [soho-crm-bonuses](skills/soho-crm-bonuses/SKILL.md), [soho-crm-client-import](skills/soho-crm-client-import/SKILL.md), [soho-daily](skills/soho-daily/SKILL.md), [soho-graphql](skills/soho-graphql/SKILL.md), [soho-learning-courses](skills/soho-learning-courses/SKILL.md), [soho-learning-lessons](skills/soho-learning-lessons/SKILL.md).
 

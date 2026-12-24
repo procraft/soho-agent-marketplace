@@ -1,6 +1,6 @@
 # Uploading lesson files
 
-Use the installed [upload helper](../scripts/upload_file.py) on a POSIX host with Python 3.10+ for documents and inline images. Check the school, destination, file provenance and permission to upload before starting. Use the connected production or staging environment only. Require soho_lesson_upload_prepare in the current Master context with both read and write consent. Stop if unavailable.
+Use the installed [upload helper](../scripts/upload_file.py) on Windows or a POSIX host with Python 3.10+ for documents and inline images. Check the school, destination, file provenance and permission to upload before starting. Use the connected production or staging environment only. Require soho_lesson_upload_prepare in the current Master context with both read and write consent. Stop if unavailable.
 
 ## Find the helper
 

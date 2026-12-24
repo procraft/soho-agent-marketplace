@@ -96,10 +96,13 @@ def run(data):
     path = Path(data["path"])
     require(path.is_absolute() and path.parent.name == "source-files" and not path.parent.is_symlink()
             and re.fullmatch("[a-f0-9]{64}", path.name) and path.is_file())
-    flags = os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK
+    before = path.lstat()
+    require(not path.is_symlink() and not any(getattr(meta, "st_file_attributes", 0) & 0x400
+                                              for meta in (before, path.parent.lstat())))
+    flags = os.O_RDONLY | (os.O_BINARY if os.name == "nt" else os.O_NOFOLLOW | os.O_NONBLOCK)
     with tempfile.TemporaryFile() as snapshot, os.fdopen(os.open(path, flags), "rb") as stream:
         info = os.fstat(stream.fileno())
-        require(stat.S_ISREG(info.st_mode) and info.st_nlink == 1 and info.st_size == fields["fileSize"])
+        require(os.path.samestat(before, info) and stat.S_ISREG(info.st_mode) and info.st_nlink == 1 and info.st_size == fields["fileSize"])
         digest = hashlib.sha256()
         for chunk in iter(lambda: stream.read(1024 * 1024), b""):
             if snapshot.tell() + len(chunk) > info.st_size:
@@ -109,10 +112,13 @@ def run(data):
         require(snapshot.tell() == info.st_size and digest.hexdigest() == data["sha256"])
         snapshot.seek(0)
         # Keep the one-use proof outside the lesson, including when a reader owns its files.
-        root = Path(tempfile.gettempdir()) / ("soho-lesson-" + str(os.getuid()))
+        root = (Path.home() / ".soho-lesson-files" if os.name == "nt" else
+                Path(tempfile.gettempdir()) / ("soho-lesson-" + str(os.getuid())))
         root.mkdir(mode=0o700, exist_ok=True)
         meta = root.lstat()
-        require(stat.S_ISDIR(meta.st_mode) and meta.st_uid == os.getuid() and meta.st_mode & 0o077 == 0)
+        require(stat.S_ISDIR(meta.st_mode) and not getattr(meta, "st_file_attributes", 0) & 0x400)
+        if os.name != "nt":
+            require(meta.st_uid == os.getuid() and meta.st_mode & 0o077 == 0)
         action = data.pop("action")
         key = hashlib.sha256(json.dumps(data, sort_keys=True).encode()).hexdigest()
         proof = root / key
@@ -133,10 +139,10 @@ if __name__ == "__main__":
     try:
         if sys.argv[1:] == ["--check"]:
             print(json.dumps({"helper": "lesson-upload.v1", "instructionVersion": 1,
-                              "supportedHost": os.name == "posix" and sys.version_info >= (3, 10),
+                              "supportedHost": os.name in ("posix", "nt") and sys.version_info >= (3, 10),
                               "maxFileBytes": MAX_FILE_BYTES, "createsHostedVideo": False}))
         elif len(sys.argv) == 1:
-            print(json.dumps(run(json.load(sys.stdin))))
+            print(json.dumps(run(json.loads(sys.stdin.buffer.read().decode("utf-8")))))
         else:
             sys.exit("Use --check for offline inspection or pass one JSON request on stdin.")
     except Exception:

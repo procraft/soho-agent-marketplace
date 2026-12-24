@@ -17,6 +17,7 @@ Send 1 to 32 entries in source order. Each has a distinct key, a complete [v4 ma
 ```
 
 - Text uses prose content and assets. Each image references an asset by assetId. Each Attachment file and each image asset carries name and source_url. Resolve by source_url against uploads containing source_url, publicUrl, mimeType, size in bytes, lastModified in milliseconds and numeric fileId. Upload a repeated resource once and preserve each occurrence.
+- For local hosted video preflight use the [video helper’s asset ID](video-audit.md#native-transfer) (`v-` followed by 24 lowercase hexadecimal characters) as videoAssetId in a Video block with a null lesson uid. Discard the provisional content plan. After verifying the draft and uploading, replace each videoAssetId with the confirmed numeric videoId before compiling real content. A non-null lesson uid rejects unresolved video assets.
 - For each Quiz supply the stable content item UUID in quizIds under quiz-0001, quiz-0002 and so on. Follow [quiz rules](quiz-import.md). Keep warnings and manual follow-ups with the caller.
 - A nonzero exit rejects the batch. Isolate the invalid entry before continuing. Never dispatch a partial result. For a structural preview, discard any provisional IDs and URLs before actual compilation.
 
@@ -24,4 +25,4 @@ Send 1 to 32 entries in source order. Each has a distinct key, a complete [v4 ma
 
 The lessons array contains key, create and an ordered plan of content operations per entry. Each operation has operationName, document and variables. Keep only counts and keys in progress summaries. Never execute generated operations as an unattended batch.
 
-With a null uid, the content plan uses an upper-bound placeholder for size checks only. Validate the real uploads and checkpointed UUIDs before creation. For a new lesson use only create, checkpoint its returned IDs immediately and verify the empty draft. Compile again using the real uid and the same inputs. With an existing uid ignore create entirely. Follow [Master operations](operations.md) and [recovery](../SKILL.md#interruption-or-conflict) for each step. The caller owns dispatch markers, read-back and the queue. No automatic replay.
+With a null uid, the content plan uses an upper-bound placeholder for size checks only. Validate the real uploads and checkpointed UUIDs before creation. For a new lesson use only create, checkpoint its returned IDs immediately and verify the empty draft. Compile again using the real uid and resolved video IDs. With an existing uid ignore create entirely. Follow [Master operations](operations.md) and [recovery](../SKILL.md#interruption-or-conflict) for each step. The caller owns dispatch markers, read-back and the queue. No automatic replay.

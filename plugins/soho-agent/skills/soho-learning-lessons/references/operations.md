@@ -50,7 +50,7 @@ query CheckLessonDraft($id: ID!) {
         items {
           uid kind indexKeyInternal
           text { name bodyProse { json html } }
-          video { name url }
+          video { name url video { uid orgId status } }
           attachment {
             name isPreventDownload
             attachDatas { uid fileId name mimeType size lastModified url }

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.25
+
+- Upload a prepared MP4 directly to the school's video provider with a lesson-specific authorization when the backend supports it. Verify the hosted video before linking it. Ordinary file upload limits stay unchanged.
+
 ## 0.2.24
 
 - SOHO evening now packages the daily summary and diagnostics in one ZIP. It records personal skills used on SOHO tasks and includes sanitized skill files and synthetic examples from observed imports when available.

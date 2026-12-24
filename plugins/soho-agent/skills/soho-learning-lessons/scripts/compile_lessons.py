@@ -322,7 +322,15 @@ def compile_lesson(lesson, lesson_ids, quiz_ids):
         previous = reserve(ids, stable_uid(f"lesson:{uid}:block:{index}:{kind}"))
         item = {"uid": previous, "kind": kind, "indexKeyInternal": ""}
         if kind == "Video":
-            item["video"] = {"name": name, "url": check_url(block["url"])}
+            require(len({"url", "videoId", "videoAssetId"} & block.keys()) == 1)
+            if "videoAssetId" in block:
+                # A local key only participates in an offline, worst-case size preview.
+                require(lesson["uid"] is None and re.fullmatch(r"[a-zA-Z0-9_-]{1,128}", block["videoAssetId"]))
+                item["video"] = {"name": name, "videoId": MAX_INT}
+            elif "videoId" in block:
+                item["video"] = {"name": name, "videoId": positive(block["videoId"])}
+            else:
+                item["video"] = {"name": name, "url": check_url(block["url"])}
         elif kind == "Text":
             item["text"] = {"name": name, "bodyProse": prose_body(block["prose"], uploads, used)}
         else:
