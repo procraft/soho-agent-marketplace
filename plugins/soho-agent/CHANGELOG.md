@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.24
+
+- SOHO evening now packages the daily summary and diagnostics in one ZIP. It records personal skills used on SOHO tasks and includes sanitized skill files and synthetic examples from observed imports when available.
+
 ## 0.2.23
 
 - Simulate exact-label bot reply branches offline with synthetic events. Flag wrong bots, stale parents and ambiguous transitions without sending messages.
